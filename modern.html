@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Modern & Nuclear Physics — Physics Regents 2026</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">⚛ PHYSICS REGENTS 2026</a>
+  <ul class="nav-links">
+    <li><a href="forces.html">Forces</a></li>
+    <li><a href="energy.html">Energy</a></li>
+    <li><a href="waves.html">Waves</a></li>
+    <li><a href="modern.html">Modern</a></li>
+    <li><a href="engineering.html">Engineering</a></li>
+    <li><a href="formulas.html">Formulas</a></li>
+    <li><a href="practice.html">Practice</a></li>
+  </ul>
+</nav>
+<div class="page-wrapper">
+  <div class="page-header">
+    <span class="tag">2–5% Exam · Structure &amp; Properties of Matter</span>
+    <h1>⚛️ Modern &amp; Nuclear Physics</h1>
+    <p>The atom, quantum ideas, the photoelectric effect, nuclear fission and fusion, radioactive decay, and E = mc².</p>
+  </div>
+
+  <!-- ATOMIC MODELS -->
+  <div class="section">
+    <h2 class="section-title">Models of the Atom — A History</h2>
+    <div class="tabs">
+      <div class="tab-btn active" data-tab="dalton">Dalton</div>
+      <div class="tab-btn" data-tab="thomson">Thomson</div>
+      <div class="tab-btn" data-tab="rutherford">Rutherford</div>
+      <div class="tab-btn" data-tab="bohr">Bohr</div>
+    </div>
+    <div class="tab-wrapper">
+      <div class="tab-content active" data-tab="dalton">
+        <div class="dummy-box">
+          <div class="dummy-label">🧠 Dalton (1803) — Solid Ball</div>
+          <p>Atoms are solid, indivisible spheres. Like tiny billiard balls. All atoms of the same element are identical. Got right: atoms exist. Missed: atoms have internal structure.</p>
+        </div>
+      </div>
+      <div class="tab-content" data-tab="thomson">
+        <div class="dummy-box">
+          <div class="dummy-label">🧠 Thomson (1897) — "Plum Pudding"</div>
+          <p>Discovered electrons (negative charges). Atom = positive "pudding" with electrons embedded inside. Got right: electrons exist in atoms. Missed: the positive charge is concentrated in a tiny nucleus, not spread out.</p>
+        </div>
+      </div>
+      <div class="tab-content" data-tab="rutherford">
+        <div class="dummy-box">
+          <div class="dummy-label">🧠 Rutherford (1911) — Nuclear Model</div>
+          <p>Gold foil experiment: shot alpha particles at gold foil. Most went straight through (atom is mostly empty space). Some bounced back → tiny, dense, positive nucleus exists. Got right: dense positive nucleus, mostly empty space. Missed: why don't electrons spiral into the nucleus?</p>
+        </div>
+      </div>
+      <div class="tab-content" data-tab="bohr">
+        <div class="dummy-box">
+          <div class="dummy-label">🧠 Bohr (1913) — Planetary Model (the one on your exam)</div>
+          <p>Electrons exist only in specific energy levels (shells/orbits). They jump between levels by absorbing or emitting photons with exactly the right energy. This explained why atoms emit specific colors of light (atomic spectra)! Each element has its own unique spectral fingerprint. Got right: quantized energy levels. Missed: only works for hydrogen exactly; electrons aren't really orbiting like planets.</p>
+        </div>
+        <div class="formal-box">
+          <div class="formal-label">📐 Energy Level Transitions</div>
+          <p>When an electron drops from a higher energy level (n₂) to a lower one (n₁), it emits a photon with energy E = hf = E₂ − E₁. When it absorbs a photon of exactly the right energy, it jumps up. This is why each element has a unique emission spectrum — a fingerprint of its allowed energy levels.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bohr atom animation -->
+    <div class="demo-container" style="margin-top:1rem;">
+      <div class="demo-header">Bohr Atom — Electron Energy Level Transitions<span class="demo-tag">Interactive</span></div>
+      <div class="demo-body">
+        <canvas id="bohrCanvas" width="580" height="260" style="background:#0d0d18;border-radius:8px;max-width:100%;"></canvas>
+        <div class="controls">
+          <div class="control-group">
+            <label>Electron Shell</label>
+            <input type="range" id="shellLevel" min="1" max="5" value="1" oninput="updateBohr()"/>
+            <span class="value-display" id="shellLevelVal">n = 1 (ground state)</span>
+          </div>
+          <div class="control-group" style="justify-content:flex-end;align-items:flex-start;padding-top:1.5rem;">
+            <button class="btn" onclick="exciteElectron()">⚡ Excite Electron!</button>
+            <button class="btn" style="margin-top:0.5rem;" onclick="deexciteElectron()">💡 Emit Photon</button>
+          </div>
+        </div>
+        <div id="bohrResult" style="margin-top:1rem;background:var(--bg3);border-radius:8px;padding:1rem;font-family:'Space Mono',monospace;font-size:0.82rem;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHOTOELECTRIC EFFECT -->
+  <div class="section">
+    <h2 class="section-title">Photoelectric Effect</h2>
+    <div class="dummy-box">
+      <div class="dummy-label">🧠 Light knocks electrons out of metal — but only if it's high-frequency enough</div>
+      <p>Shine red light on metal → nothing happens, no matter how bright. Shine UV light → electrons fly out immediately, even with dim light. This proved light comes in packets called <strong>photons</strong>. Each photon carries energy = hf. If frequency is too low, each photon doesn't have enough energy to eject an electron — no matter how many you throw at it. Einstein won the Nobel Prize for this in 1921!</p>
+    </div>
+    <div class="formula-box">
+      <div class="formula-label">Photon Energy</div>
+      <div class="formula-main">E = hf</div>
+      <div class="formula-vars">h = 6.63×10⁻³⁴ J·s (Planck's constant) · f = frequency (Hz) · E = energy (J)</div>
+    </div>
+    <div class="demo-container" style="margin-top:1rem;">
+      <div class="demo-header">Photoelectric Effect Simulator<span class="demo-tag">Interactive</span></div>
+      <div class="demo-body">
+        <canvas id="photoCanvas" width="580" height="220" style="background:#0d0d18;border-radius:8px;max-width:100%;"></canvas>
+        <div class="controls">
+          <div class="control-group">
+            <label>Light Frequency (×10¹⁴ Hz)</label>
+            <input type="range" id="photoFreq" min="3" max="12" step="0.1" value="5" oninput="drawPhotoelectric()"/>
+            <span class="value-display" id="photoFreqVal">5 × 10¹⁴ Hz</span>
+          </div>
+          <div class="control-group">
+            <label>Intensity (# photons)</label>
+            <input type="range" id="photoIntensity" min="1" max="8" value="4" oninput="drawPhotoelectric()"/>
+            <span class="value-display" id="photoIntensityVal">4</span>
+          </div>
+          <div class="control-group">
+            <label>Metal Work Function</label>
+            <select id="photoMetal" onchange="drawPhotoelectric()" style="background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:0.4rem;border-radius:6px;font-family:'Syne',sans-serif;font-size:0.85rem;">
+              <option value="2.3">Cesium (2.3 eV) — low threshold</option>
+              <option value="3.7" selected>Aluminum (3.7 eV)</option>
+              <option value="4.5">Copper (4.5 eV) — high threshold</option>
+            </select>
+          </div>
+        </div>
+        <div id="photoResult" style="margin-top:1rem;background:var(--bg3);border-radius:8px;padding:1rem;font-family:'Space Mono',monospace;font-size:0.82rem;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NUCLEAR -->
+  <div class="section">
+    <h2 class="section-title">Nuclear Reactions</h2>
+    <div class="tabs">
+      <div class="tab-btn active" data-tab="nuc-fission">Fission</div>
+      <div class="tab-btn" data-tab="nuc-fusion">Fusion</div>
+      <div class="tab-btn" data-tab="nuc-decay">Radioactive Decay</div>
+      <div class="tab-btn" data-tab="nuc-emc2">E = mc²</div>
+    </div>
+    <div class="tab-wrapper">
+      <div class="tab-content active" data-tab="nuc-fission">
+        <div class="dummy-box">
+          <div class="dummy-label">🧠 Fission = Splitting a big atom</div>
+          <p>A large nucleus (Uranium-235) absorbs a neutron and splits into two smaller nuclei + several neutrons + ENERGY. Those neutrons can split more atoms → chain reaction. Controlled = nuclear power plant. Uncontrolled = nuclear bomb. Products have LESS mass than the original → that missing mass became energy (E=mc²).</p>
+        </div>
+        <div class="formal-box">
+          <div class="formal-label">📐 Example: ²³⁵U + ¹n → ¹⁴¹Ba + ⁹²Kr + 3¹n + Energy</div>
+          <p>Mass before &gt; Mass after. Δm → ΔE = Δmc². This mass defect, even though tiny, releases enormous energy because c² ≈ 9×10¹⁶ m²/s².</p>
+        </div>
+      </div>
+      <div class="tab-content" data-tab="nuc-fusion">
+        <div class="dummy-box">
+          <div class="dummy-label">🧠 Fusion = Smashing small atoms together</div>
+          <p>Two light nuclei (hydrogen isotopes) fuse at extreme temperatures (like in the Sun!) into a heavier nucleus + energy. Products have LESS mass → mass became energy. Releases MORE energy per kilogram than fission and uses abundant hydrogen. Problem: needs 100 million degrees to ignite!</p>
+        </div>
+        <div class="formal-box">
+          <div class="formal-label">📐 Example: ²H + ³H → ⁴He + ¹n + Energy (powers the Sun)</div>
+          <p>Fusion is the source of essentially all energy in the universe — every star is a fusion reactor. Scientists are working on controlled fusion reactors on Earth (still in development).</p>
+        </div>
+      </div>
+      <div class="tab-content" data-tab="nuc-decay">
+        <div class="concept-grid">
+          <div class="concept-box"><h4>Alpha (α) Decay</h4><p>Emits ⁴He (2p + 2n). A drops by 4, Z drops by 2. Slow, stopped by paper. Most ionizing. Example: ²³⁸U → ²³⁴Th + ⁴He</p></div>
+          <div class="concept-box"><h4>Beta (β) Decay</h4><p>Neutron → proton + electron (emitted). A same, Z increases by 1. Stopped by aluminum. Example: ¹⁴C → ¹⁴N + e⁻</p></div>
+          <div class="concept-box"><h4>Gamma (γ) Decay</h4><p>Emits high-energy photon. No change in A or Z — just releases excess energy. Most penetrating. Needs lead/concrete to stop.</p></div>
+        </div>
+        <div class="tip"><span class="tip-icon">⏱️</span><div><strong>Half-life:</strong> After 1 half-life → 50% remains. After 2 → 25%. After 3 → 12.5%. Formula: N = N₀ × (½)ⁿ where n = number of half-lives elapsed.</div></div>
+        <canvas id="halflifeCanvas" width="560" height="200" style="background:#0d0d18;border-radius:8px;margin-top:1rem;max-width:100%;"></canvas>
+      </div>
+      <div class="tab-content" data-tab="nuc-emc2">
+        <div class="dummy-box">
+          <div class="dummy-label">🧠 Mass IS energy — tiny mass = enormous energy</div>
+          <p>E = mc². Because c² = (3×10⁸)² = 9×10¹⁶ m²/s², even a TINY bit of mass is worth a gigantic amount of energy. That's why nuclear reactions (which convert mass) release millions of times more energy than chemical reactions (which don't). Just 1 gram of matter converted fully = energy equivalent to 21,000 tons of TNT.</p>
+        </div>
+        <div class="formula-box">
+          <div class="formula-label">Mass-Energy Equivalence</div>
+          <div class="formula-main">E = mc²</div>
+          <div class="formula-vars">E = energy (J) · m = mass (kg) · c = 3.00×10⁸ m/s</div>
+        </div>
+        <div class="demo-container" style="margin-top:1rem;">
+          <div class="demo-header">E = mc² Calculator<span class="demo-tag">Calculator</span></div>
+          <div class="demo-body">
+            <div class="controls">
+              <div class="control-group">
+                <label>Mass converted (grams)</label>
+                <input type="range" id="emcMass" min="0.001" max="1" step="0.001" value="0.1" oninput="calcEmc2()"/>
+                <span class="value-display" id="emcMassVal">0.100 g</span>
+              </div>
+            </div>
+            <div id="emcResult" style="margin-top:1rem;background:var(--bg3);border-radius:8px;padding:1rem;font-family:'Space Mono',monospace;font-size:0.85rem;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STRUCTURE OF MATTER -->
+  <div class="section">
+    <h2 class="section-title">Atomic Structure — Quick Reference</h2>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Particle</th><th>Symbol</th><th>Location</th><th>Charge</th><th>Relative Mass</th></tr></thead>
+        <tbody>
+          <tr><td>Proton</td><td>p⁺</td><td>Nucleus</td><td>+1</td><td>1 amu</td></tr>
+          <tr><td>Neutron</td><td>n⁰</td><td>Nucleus</td><td>0</td><td>1 amu</td></tr>
+          <tr><td>Electron</td><td>e⁻</td><td>Electron cloud</td><td>−1</td><td>≈1/1836 amu</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="concept-grid" style="margin-top:1rem;">
+      <div class="concept-box"><h4>Atomic Number (Z)</h4><p>Number of protons. Defines the element — all carbon has Z=6. Change Z = different element.</p></div>
+      <div class="concept-box"><h4>Mass Number (A)</h4><p>Protons + neutrons. ¹²C = 6p + 6n. Superscript on left. Electrons contribute negligible mass.</p></div>
+      <div class="concept-box"><h4>Isotopes</h4><p>Same Z, different neutron count, different A. ¹²C and ¹⁴C are both carbon. ¹⁴C is radioactive → used in carbon dating.</p></div>
+    </div>
+  </div>
+
+  <!-- PRACTICE -->
+  <div class="section" id="quiz-section">
+    <h2 class="section-title">📝 Practice Questions — Modern Physics</h2>
+    <div class="quiz-box">
+      <div class="quiz-question">Q1: UV light ejects electrons from a metal. If you double the intensity but keep the same frequency, what happens?</div>
+      <div class="quiz-options">
+        <button class="quiz-option" data-correct="false">(A) Electrons have twice the kinetic energy</button>
+        <button class="quiz-option" data-correct="true">(B) Twice as many electrons are ejected, with the same KE each</button>
+        <button class="quiz-option" data-correct="false">(C) No change — intensity doesn't matter</button>
+        <button class="quiz-option" data-correct="false">(D) Electrons are ejected more slowly</button>
+      </div>
+      <div class="quiz-feedback">✅ Intensity = more photons per second. Each photon still has the same energy (hf), so each electron still gets the same KE. More photons → more electrons ejected. To change KE, you must change frequency!</div>
+    </div>
+    <div class="quiz-box">
+      <div class="quiz-question">Q2: In nuclear fission, the total mass of products is slightly less than the reactants. The "missing" mass:</div>
+      <div class="quiz-options">
+        <button class="quiz-option" data-correct="false">(A) Was destroyed permanently</button>
+        <button class="quiz-option" data-correct="false">(B) Escaped as neutrons</button>
+        <button class="quiz-option" data-correct="true">(C) Was converted to energy via E = mc²</button>
+        <button class="quiz-option" data-correct="false">(D) Became new protons in the products</button>
+      </div>
+      <div class="quiz-feedback">✅ Mass-energy equivalence! The mass defect (Δm) converts to energy: E = Δmc². Because c² is enormous, even a tiny Δm produces huge energy. This is the source of nuclear power.</div>
+    </div>
+    <div class="quiz-box">
+      <div class="quiz-question">Q3: ²³⁸U (Z=92) undergoes alpha decay. What is the resulting nucleus?</div>
+      <div class="quiz-options">
+        <button class="quiz-option" data-correct="false">(A) Uranium-234 (Z=92)</button>
+        <button class="quiz-option" data-correct="true">(B) Thorium-234 (Z=90)</button>
+        <button class="quiz-option" data-correct="false">(C) Radium-234 (Z=88)</button>
+        <button class="quiz-option" data-correct="false">(D) Neptunium-237 (Z=93)</button>
+      </div>
+      <div class="quiz-feedback">✅ Alpha particle = ⁴He = 2 protons + 2 neutrons. A: 238−4=234. Z: 92−2=90. Element Z=90 is Thorium. Answer: Thorium-234.</div>
+    </div>
+  </div>
+
+  <div class="page-nav">
+    <a href="waves.html">← Waves</a>
+    <a href="engineering.html">Engineering & Space →</a>
+  </div>
+</div>
+<script src="nav.js"></script>
+<script>
+// ===== BOHR ATOM =====
+const bohrCtx = document.getElementById('bohrCanvas').getContext('2d');
+const BW = document.getElementById('bohrCanvas').width, BH = document.getElementById('bohrCanvas').height;
+const shells = [35, 58, 80, 100, 118];
+const energies = [-13.6, -3.4, -1.51, -0.85, -0.54]; // eV for hydrogen
+let currentShell = 0;
+let bohrAnimId;
+let photonAnim = null;
+
+function drawBohrAtom(electronShell, photonY, photonColor, photonDir) {
+  bohrCtx.clearRect(0, 0, BW, BH);
+  const cx = BW * 0.35, cy = BH / 2;
+
+  // Draw shells
+  shells.forEach((r, i) => {
+    bohrCtx.beginPath();
+    bohrCtx.arc(cx, cy, r, 0, Math.PI * 2);
+    bohrCtx.strokeStyle = i === electronShell ? 'rgba(0,245,212,0.5)' : 'rgba(42,42,58,0.8)';
+    bohrCtx.lineWidth = i === electronShell ? 2 : 1;
+    bohrCtx.stroke();
+    bohrCtx.fillStyle = '#555566';
+    bohrCtx.font = '10px Space Mono,monospace';
+    bohrCtx.textAlign = 'left';
+    bohrCtx.fillText('n='+(i+1), cx + r + 4, cy + 4);
+  });
+
+  // Nucleus
+  bohrCtx.beginPath();
+  bohrCtx.arc(cx, cy, 12, 0, Math.PI * 2);
+  bohrCtx.fillStyle = '#ffd166';
+  bohrCtx.shadowColor = '#ffd166'; bohrCtx.shadowBlur = 15;
+  bohrCtx.fill(); bohrCtx.shadowBlur = 0;
+  bohrCtx.fillStyle = '#0d0d18';
+  bohrCtx.font = '700 9px Syne,sans-serif'; bohrCtx.textAlign = 'center';
+  bohrCtx.fillText('+', cx, cy + 4);
+
+  // Electron
+  const r = shells[electronShell];
+  const angle = Date.now() / (1000 + electronShell * 300);
+  const ex = cx + r * Math.cos(angle);
+  const ey = cy + r * Math.sin(angle);
+  bohrCtx.beginPath();
+  bohrCtx.arc(ex, ey, 7, 0, Math.PI * 2);
+  bohrCtx.fillStyle = '#ff6b6b';
+  bohrCtx.shadowColor = '#ff6b6b'; bohrCtx.shadowBlur = 12;
+  bohrCtx.fill(); bohrCtx.shadowBlur = 0;
+
+  // Energy level diagram on right
+  const dX = BW * 0.7, dW = BW * 0.25;
+  bohrCtx.fillStyle = '#2a2a3a'; bohrCtx.fillRect(dX, 20, dW, BH - 40);
+  bohrCtx.fillStyle = '#555566'; bohrCtx.font = '10px Space Mono,monospace'; bohrCtx.textAlign = 'center';
+  bohrCtx.fillText('Energy', dX + dW/2, 14);
+  energies.forEach((e, i) => {
+    const yPos = BH - 30 - ((e - energies[4]) / (energies[0] - energies[4])) * (BH - 70);
+    bohrCtx.beginPath();
+    bohrCtx.moveTo(dX + 5, yPos); bohrCtx.lineTo(dX + dW - 5, yPos);
+    bohrCtx.strokeStyle = i === electronShell ? '#00f5d4' : '#2a2a3a';
+    bohrCtx.lineWidth = i === electronShell ? 2 : 1; bohrCtx.stroke();
+    bohrCtx.fillStyle = i === electronShell ? '#00f5d4' : '#555566';
+    bohrCtx.textAlign = 'left';
+    bohrCtx.fillText('n='+(i+1)+' ('+e+' eV)', dX + 8, yPos - 3);
+    if (i === electronShell) {
+      bohrCtx.beginPath(); bohrCtx.arc(dX + dW - 12, yPos, 5, 0, Math.PI*2);
+      bohrCtx.fillStyle = '#ff6b6b'; bohrCtx.fill();
+    }
+  });
+
+  // Photon animation
+  if (photonY !== null) {
+    bohrCtx.beginPath();
+    bohrCtx.arc(dX + dW/2 - 20 + photonY * 0.3, BH/2 + photonY * photonDir, 8, 0, Math.PI*2);
+    bohrCtx.fillStyle = photonColor;
+    bohrCtx.shadowColor = photonColor; bohrCtx.shadowBlur = 20;
+    bohrCtx.fill(); bohrCtx.shadowBlur = 0;
+    bohrCtx.fillStyle = photonColor; bohrCtx.font = '10px Space Mono,monospace'; bohrCtx.textAlign = 'center';
+    bohrCtx.fillText('photon', dX + dW/2, BH - 10);
+  }
+}
+
+function updateBohr() {
+  currentShell = parseInt(document.getElementById('shellLevel').value) - 1;
+  const labels = ['n = 1 (ground state)', 'n = 2', 'n = 3', 'n = 4', 'n = 5 (excited)'];
+  document.getElementById('shellLevelVal').textContent = labels[currentShell];
+  document.getElementById('bohrResult').innerHTML =
+    `Electron at <span style="color:#00f5d4">n=${currentShell+1}</span> · ` +
+    `Energy = <span style="color:#ffd166">${energies[currentShell]} eV</span> · ` +
+    `${currentShell === 0 ? '⚡ Ground state' : '🌟 Excited state — will emit photon to return to ground state'}`;
+}
+
+let bohrRunning = true;
+function bohrLoop() {
+  drawBohrAtom(currentShell, null, null, 0);
+  if(bohrRunning) requestAnimationFrame(bohrLoop);
+}
+bohrLoop();
+updateBohr();
+
+function exciteElectron() {
+  if (currentShell < 4) {
+    currentShell = Math.min(currentShell + 1, 4);
+    document.getElementById('shellLevel').value = currentShell + 1;
+    updateBohr();
+  }
+}
+function deexciteElectron() {
+  if (currentShell > 0) {
+    currentShell = Math.max(currentShell - 1, 0);
+    document.getElementById('shellLevel').value = currentShell + 1;
+    updateBohr();
+  }
+}
+
+// ===== PHOTOELECTRIC =====
+function drawPhotoelectric() {
+  const canvas = document.getElementById('photoCanvas');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const freq = parseFloat(document.getElementById('photoFreq').value);
+  const intensity = parseInt(document.getElementById('photoIntensity').value);
+  const phi = parseFloat(document.getElementById('photoMetal').value);
+  const E_photon = (6.63e-34 * freq * 1e14) / 1.6e-19;
+  const KE = E_photon - phi;
+  const ejected = KE > 0;
+  const freqNames = {3:'Infrared',4:'Red',5:'Green',6:'Blue',7:'Violet',8:'UV',9:'UV',10:'Deep UV',11:'X-ray',12:'X-ray'};
+  document.getElementById('photoFreqVal').textContent = freq.toFixed(1) + ' ×10¹⁴ Hz (' + (freqNames[Math.round(freq)]||'UV') + ')';
+  document.getElementById('photoIntensityVal').textContent = intensity;
+  ctx.clearRect(0, 0, W, H);
+
+  // Metal plate
+  ctx.fillStyle = '#1e2a3a'; ctx.fillRect(W/2-15, 20, 30, H-40);
+  ctx.strokeStyle = '#a29bfe'; ctx.lineWidth = 2; ctx.strokeRect(W/2-15, 20, 30, H-40);
+  ctx.fillStyle = '#a29bfe'; ctx.font = '10px Space Mono,monospace'; ctx.textAlign = 'center';
+  ctx.fillText('Metal', W/2, H-5);
+
+  const pColors = {3:'#ff4400',4:'#ff0000',5:'#88ff00',6:'#4444ff',7:'#8800ff',8:'#cc00ff',9:'#aa00ff',10:'#9900cc',11:'#880099',12:'#660077'};
+  const pColor = pColors[Math.round(freq)] || '#cc00ff';
+
+  for(let i = 0; i < intensity; i++) {
+    const y = 35 + (i / intensity) * (H - 70);
+    ctx.beginPath(); ctx.moveTo(60, y); ctx.lineTo(W/2-15, y);
+    ctx.strokeStyle = pColor; ctx.lineWidth = 2;
+    ctx.shadowColor = pColor; ctx.shadowBlur = 6; ctx.stroke(); ctx.shadowBlur = 0;
+    ctx.fillStyle = pColor; ctx.textAlign = 'center'; ctx.font = '10px Space Mono,monospace';
+    ctx.fillText('hf', 40, y-4);
+  }
+
+  if(ejected) {
+    for(let i = 0; i < intensity; i++) {
+      const y = 35 + (i / intensity) * (H - 70);
+      ctx.beginPath(); ctx.moveTo(W/2+15, y); ctx.lineTo(W/2+15+80+KE*20, y-20-i*4);
+      ctx.strokeStyle = '#00f5d4'; ctx.lineWidth = 2;
+      ctx.shadowColor = '#00f5d4'; ctx.shadowBlur = 5; ctx.stroke(); ctx.shadowBlur = 0;
+      ctx.beginPath(); ctx.arc(W/2+15+80+KE*20, y-20-i*4, 4, 0, Math.PI*2);
+      ctx.fillStyle = '#00f5d4'; ctx.fill();
+    }
+    document.getElementById('photoResult').innerHTML =
+      `✅ <span style="color:#00f5d4">Electrons EJECTED!</span> | E_photon=${E_photon.toFixed(2)} eV | φ=${phi} eV | KE_max=${KE.toFixed(2)} eV<br>` +
+      `<span style="color:#ffd166">More intensity → more electrons (same KE each). Only higher frequency raises KE!</span>`;
+  } else {
+    ctx.fillStyle = '#ff6b6b'; ctx.font = '700 40px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('✗', W*0.75, H/2+14);
+    ctx.fillStyle = '#ff6b6b'; ctx.font = '12px Syne,sans-serif';
+    ctx.fillText('No electrons!', W*0.75, H/2+40);
+    const minFreq = (phi*1.6e-19/6.63e-34/1e14).toFixed(1);
+    document.getElementById('photoResult').innerHTML =
+      `❌ <span style="color:#ff6b6b">No electrons ejected.</span> E_photon=${E_photon.toFixed(2)} eV < φ=${phi} eV. ` +
+      `Need f ≥ ${minFreq} ×10¹⁴ Hz. <span style="color:#ffd166">More intensity = still nothing if frequency is too low!</span>`;
+  }
+}
+drawPhotoelectric();
+
+// ===== HALF-LIFE GRAPH =====
+(function(){
+  const c = document.getElementById('halflifeCanvas');
+  if(!c) return;
+  const ctx = c.getContext('2d');
+  const W=c.width, H=c.height, pad=42;
+  ctx.clearRect(0,0,W,H);
+  ctx.strokeStyle='#2a2a3a'; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(pad,pad); ctx.lineTo(pad,H-pad); ctx.lineTo(W-pad,H-pad); ctx.stroke();
+  ctx.fillStyle='#555566'; ctx.font='10px Space Mono,monospace'; ctx.textAlign='center';
+  ctx.fillText('Number of half-lives (n)',W/2,H-6);
+  ctx.save(); ctx.translate(12,H/2); ctx.rotate(-Math.PI/2); ctx.fillText('% Remaining',0,0); ctx.restore();
+  ctx.beginPath();
+  for(let n=0;n<=5;n+=0.05){
+    const x=pad+(n/5)*(W-2*pad);
+    const y=H-pad-Math.pow(0.5,n)*(H-2*pad)*0.9;
+    n<0.06?ctx.moveTo(x,y):ctx.lineTo(x,y);
+  }
+  ctx.strokeStyle='#00f5d4'; ctx.lineWidth=2.5; ctx.stroke();
+  [0,1,2,3,4,5].forEach(n=>{
+    const x=pad+(n/5)*(W-2*pad);
+    const pct=Math.pow(0.5,n)*100;
+    const y=H-pad-pct/100*(H-2*pad)*0.9;
+    ctx.beginPath(); ctx.arc(x,y,5,0,Math.PI*2);
+    ctx.fillStyle='#ffd166'; ctx.fill();
+    ctx.fillStyle='#ffd166'; ctx.font='10px Space Mono,monospace'; ctx.textAlign='center';
+    ctx.fillText(pct.toFixed(1)+'%',x,y-10);
+    ctx.fillStyle='#444455'; ctx.fillText('n='+n,x,H-pad+14);
+    ctx.beginPath(); ctx.moveTo(pad,y); ctx.lineTo(x,y); ctx.moveTo(x,H-pad); ctx.lineTo(x,y);
+    ctx.strokeStyle='#1a1a28'; ctx.lineWidth=1; ctx.setLineDash([4,4]); ctx.stroke(); ctx.setLineDash([]);
+  });
+})();
+
+// ===== E=MC2 =====
+function calcEmc2() {
+  const m_g = parseFloat(document.getElementById('emcMass').value);
+  document.getElementById('emcMassVal').textContent = m_g.toFixed(3) + ' g';
+  const m_kg = m_g/1000, c=3e8;
+  const E = m_kg*c*c;
+  document.getElementById('emcResult').innerHTML =
+    `E = ${m_g.toFixed(3)}g × (3×10⁸)² = <span style="color:#00f5d4">${E.toExponential(2)} J</span><br>` +
+    `≈ <span style="color:#ffd166">${(E/6.3e13).toFixed(2)}× Hiroshima bombs</span><br>` +
+    `Compare: burning ${m_g.toFixed(3)}g gasoline = only <span style="color:#ff6b6b">${(m_g*47000).toFixed(0)} J</span> (chemical) → nuclear is ${(E/(m_g*47000)).toExponential(1)}× more energetic!`;
+}
+calcEmc2();
+</script>
+</body>
+</html>

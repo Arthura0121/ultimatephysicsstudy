@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Waves & EM Radiation — Physics Regents 2026</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">⚛ PHYSICS REGENTS 2026</a>
+  <ul class="nav-links">
+    <li><a href="forces.html">Forces</a></li>
+    <li><a href="energy.html">Energy</a></li>
+    <li><a href="waves.html">Waves</a></li>
+    <li><a href="modern.html">Modern</a></li>
+    <li><a href="engineering.html">Engineering</a></li>
+    <li><a href="formulas.html">Formulas</a></li>
+    <li><a href="practice.html">Practice</a></li>
+  </ul>
+</nav>
+<div class="page-wrapper">
+  <div class="page-header">
+    <span class="tag">26–38% of Exam · Claim #3</span>
+    <h1>〰️ Waves &amp; Electromagnetic Radiation</h1>
+    <p>Wave properties, sound, optics (reflection, refraction, mirrors, lenses), the EM spectrum, Doppler effect, and how light connects to the universe.</p>
+  </div>
+
+  <!-- WAVE BASICS -->
+  <div class="section">
+    <h2 class="section-title">Wave Properties — The Fundamentals</h2>
+    <div class="concept-grid">
+      <div class="concept-box">
+        <h4>Amplitude</h4>
+        <p>How tall the wave is from the middle (equilibrium) to the crest. Bigger amplitude = more energy. For sound: amplitude = volume (loudness). For light: amplitude = brightness.</p>
+      </div>
+      <div class="concept-box">
+        <h4>Wavelength (λ)</h4>
+        <p>Distance from one crest to the next (or trough to trough). Units: meters. Measured horizontally. Symbol: lambda (λ).</p>
+      </div>
+      <div class="concept-box">
+        <h4>Frequency (f)</h4>
+        <h4></h4>
+        <p>How many complete waves pass a point per second. Units: Hertz (Hz) = cycles/second. For sound: frequency = pitch. For light: frequency = color.</p>
+      </div>
+      <div class="concept-box">
+        <h4>Period (T)</h4>
+        <p>Time for one complete wave cycle. T = 1/f. If frequency = 5 Hz, period = 0.2 seconds. They're reciprocals.</p>
+      </div>
+      <div class="concept-box">
+        <h4>Wave Speed (v)</h4>
+        <p>How fast the wave moves through a medium. Depends on the medium, NOT on frequency or amplitude. Sound travels ~340 m/s in air, faster in water, even faster in solids.</p>
+      </div>
+      <div class="concept-box">
+        <h4>Transverse vs Longitudinal</h4>
+        <p>Transverse: particles vibrate ⊥ to wave direction (light, water waves). Longitudinal: particles vibrate ∥ to wave direction (sound = compressions and rarefactions).</p>
+      </div>
+    </div>
+    <div class="formula-box">
+      <div class="formula-label">The Wave Equation — Most Important!</div>
+      <div class="formula-main">v = fλ</div>
+      <div class="formula-vars">v = wave speed (m/s) · f = frequency (Hz) · λ = wavelength (m)</div>
+    </div>
+    <div class="formula-box">
+      <div class="formula-label">Period and Frequency</div>
+      <div class="formula-main">T = 1/f &nbsp;|&nbsp; f = 1/T</div>
+      <div class="formula-vars">T = period (s) · f = frequency (Hz)</div>
+    </div>
+    <div class="callout exam">In the medium, when a wave crosses from one material to another, FREQUENCY stays the same. Speed and wavelength change, but not frequency. This is tested constantly!</div>
+  </div>
+
+  <!-- LIVE WAVE BUILDER -->
+  <div class="section">
+    <h2 class="section-title">🎮 Interactive: Wave Builder</h2>
+    <div class="demo-container">
+      <div class="demo-header">Animate and Explore Wave Properties
+        <span class="demo-tag">Interactive</span>
+      </div>
+      <div class="demo-body">
+        <canvas id="waveCanvas" width="580" height="200" style="background:#0d0d18;border-radius:8px;max-width:100%;"></canvas>
+        <div class="controls">
+          <div class="control-group">
+            <label>Frequency (Hz)</label>
+            <input type="range" id="waveFreq" min="0.5" max="4" step="0.1" value="1"/>
+            <span class="value-display" id="waveFreqVal">1.0 Hz</span>
+          </div>
+          <div class="control-group">
+            <label>Amplitude</label>
+            <input type="range" id="waveAmp" min="10" max="70" value="40"/>
+            <span class="value-display" id="waveAmpVal">40</span>
+          </div>
+          <div class="control-group">
+            <label>Wave Speed</label>
+            <input type="range" id="waveSpeed" min="50" max="200" value="100"/>
+            <span class="value-display" id="waveSpeedVal">100 m/s</span>
+          </div>
+          <div class="control-group">
+            <label>Type</label>
+            <select id="waveType" style="background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:0.4rem;border-radius:6px;font-family:'Syne',sans-serif;font-size:0.85rem;">
+              <option value="transverse">Transverse</option>
+              <option value="longitudinal">Longitudinal (Sound)</option>
+            </select>
+          </div>
+        </div>
+        <div id="waveInfo" style="margin-top:1rem;background:var(--bg3);border-radius:8px;padding:1rem;font-family:'Space Mono',monospace;font-size:0.82rem;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WAVE BEHAVIOR -->
+  <div class="section">
+    <h2 class="section-title">Wave Behaviors — 4 Things Waves Do</h2>
+    <div class="tabs">
+      <div class="tab-btn active" data-tab="wb-reflect">Reflection</div>
+      <div class="tab-btn" data-tab="wb-refract">Refraction</div>
+      <div class="tab-btn" data-tab="wb-diffract">Diffraction</div>
+      <div class="tab-btn" data-tab="wb-interfere">Interference</div>
+    </div>
+    <div class="tab-content active" data-tab="wb-reflect">
+      <div class="dummy-box">
+        <div class="dummy-label">🧠 Reflection = bouncing off</div>
+        <p>When a wave hits a surface and bounces back. The angle it comes in (angle of incidence) always equals the angle it bounces out (angle of reflection) — measured from the NORMAL (perpendicular to the surface). This applies to light off mirrors, sound off walls (echo), and all waves!</p>
+      </div>
+      <div class="formal-box">
+        <div class="formal-label">📐 Law of Reflection</div>
+        <p>θ<sub>i</sub> = θ<sub>r</sub> — The angle of incidence equals the angle of reflection, both measured from the normal to the reflecting surface. The incident ray, normal, and reflected ray are all in the same plane.</p>
+      </div>
+    </div>
+    <div class="tab-content" data-tab="wb-refract">
+      <div class="dummy-box">
+        <div class="dummy-label">🧠 Refraction = bending when crossing materials</div>
+        <p>When a wave enters a new material (like light going from air to glass), it changes speed. If it slows down, it bends TOWARD the normal. If it speeds up, it bends AWAY from the normal. This is why a straw looks "broken" in a glass of water and why lenses focus light!</p>
+      </div>
+      <div class="formal-box">
+        <div class="formal-label">📐 Snell's Law (on your reference table)</div>
+        <p>n₁ sin θ₁ = n₂ sin θ₂, where n is the index of refraction (n = c/v). Higher n means slower speed in that medium. Light slows down in glass (n ≈ 1.5) compared to air (n ≈ 1.0).</p>
+      </div>
+    </div>
+    <div class="tab-content" data-tab="wb-diffract">
+      <div class="dummy-box">
+        <div class="dummy-label">🧠 Diffraction = spreading around corners</div>
+        <p>Waves bend around obstacles and through openings. The smaller the opening compared to the wavelength, the more the wave spreads out. This is why you can hear around a corner (sound waves diffract) but light barely diffracts (wavelength too small). Used in diffraction gratings to separate colors of light!</p>
+      </div>
+    </div>
+    <div class="tab-content" data-tab="wb-interfere">
+      <div class="dummy-box">
+        <div class="dummy-label">🧠 Interference = waves adding up or canceling</div>
+        <p><strong>Constructive interference</strong>: two wave crests meet → bigger wave (they add up). <strong>Destructive interference</strong>: a crest meets a trough → they cancel out! Noise-canceling headphones use destructive interference. The bright/dark bands in double-slit experiments are constructive/destructive interference patterns.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- RAY DIAGRAM TOOL -->
+  <div class="section">
+    <h2 class="section-title">🎮 Interactive: Mirror Ray Diagram</h2>
+    <div class="demo-container">
+      <div class="demo-header">Concave & Convex Mirrors — Move the Object!
+        <span class="demo-tag">Interactive</span>
+      </div>
+      <div class="demo-body">
+        <div class="dummy-box" style="margin-bottom:1rem;">
+          <div class="dummy-label">🧠 Mirrors & Images</div>
+          <p><strong>Concave mirror</strong> (caves inward, like a spoon face-side): converges light. Can create real images (in front) or virtual images (behind). Used in headlights, telescopes, makeup mirrors. <strong>Convex mirror</strong> (curves outward, like the back of a spoon): always creates smaller, upright virtual images. Used in car side mirrors ("objects are closer than they appear") and security mirrors.</p>
+        </div>
+        <canvas id="mirrorCanvas" width="580" height="300" style="background:#0d0d18;border-radius:8px;max-width:100%;cursor:ew-resize;"></canvas>
+        <div class="controls">
+          <div class="control-group">
+            <label>Object Distance (drag canvas or slider)</label>
+            <input type="range" id="objDist" min="0.3" max="4" step="0.1" value="2"/>
+            <span class="value-display" id="objDistVal">2.0× focal length</span>
+          </div>
+          <div class="control-group">
+            <label>Mirror Type</label>
+            <select id="mirrorType" style="background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:0.4rem;border-radius:6px;font-family:'Syne',sans-serif;font-size:0.85rem;">
+              <option value="concave">Concave (converging)</option>
+              <option value="convex">Convex (diverging)</option>
+            </select>
+          </div>
+        </div>
+        <div id="mirrorResult" style="margin-top:1rem;background:var(--bg3);border-radius:8px;padding:1rem;font-family:'Space Mono',monospace;font-size:0.82rem;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EM SPECTRUM -->
+  <div class="section">
+    <h2 class="section-title">Electromagnetic Spectrum</h2>
+    <div class="dummy-box">
+      <div class="dummy-label">🧠 All EM waves travel at the speed of light: 3×10⁸ m/s</div>
+      <p>The EM spectrum is one family of waves — all travel at the same speed in vacuum, but have different frequencies and wavelengths. Higher frequency = shorter wavelength = MORE energy per photon. Radio waves (low energy, long waves) → Microwaves → Infrared → <strong>Visible light</strong> → UV → X-rays → Gamma rays (high energy, short waves).</p>
+    </div>
+    <div style="overflow-x:auto;margin:1rem 0;">
+      <canvas id="emCanvas" width="800" height="160" style="background:#0d0d18;border-radius:8px;min-width:600px;width:100%;max-width:800px;"></canvas>
+    </div>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Type</th><th>Wavelength</th><th>Frequency</th><th>Energy</th><th>Example Use</th></tr></thead>
+        <tbody>
+          <tr><td>Radio</td><td>m → km</td><td>10³–10⁹ Hz</td><td>Lowest</td><td>AM/FM radio, cell towers</td></tr>
+          <tr><td>Microwave</td><td>mm–cm</td><td>10⁹–10¹² Hz</td><td>Low</td><td>Microwave ovens, radar</td></tr>
+          <tr><td>Infrared (IR)</td><td>700nm–1mm</td><td>10¹²–10¹⁴ Hz</td><td>Medium-low</td><td>Heat lamps, night vision, TV remotes</td></tr>
+          <tr><td style="background:linear-gradient(90deg,#ff0000,#ff7700,#ffff00,#00ff00,#0000ff,#8b00ff);color:#fff;font-weight:700;">Visible Light</td><td>400–700 nm</td><td>4–7×10¹⁴ Hz</td><td>Medium</td><td>Human vision, photography</td></tr>
+          <tr><td>Ultraviolet (UV)</td><td>10–400 nm</td><td>10¹⁵–10¹⁶ Hz</td><td>Medium-high</td><td>Sterilization, tanning, black lights</td></tr>
+          <tr><td>X-rays</td><td>0.01–10 nm</td><td>10¹⁶–10¹⁹ Hz</td><td>High</td><td>Medical imaging, security scans</td></tr>
+          <tr><td>Gamma rays</td><td>&lt;0.01 nm</td><td>&gt;10¹⁹ Hz</td><td>Highest</td><td>Cancer treatment, nuclear reactions</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout exam">Remember ROY G BIV for visible light: Red (longest λ, lowest f) → Orange → Yellow → Green → Blue → Indigo → Violet (shortest λ, highest f). Red bends least in a prism, violet bends most.</div>
+  </div>
+
+  <!-- DOPPLER EFFECT -->
+  <div class="section">
+    <h2 class="section-title">Doppler Effect</h2>
+    <div class="demo-container">
+      <div class="demo-header">Doppler Effect — Source Moving Toward/Away
+        <span class="demo-tag">Interactive</span>
+      </div>
+      <div class="demo-body">
+        <div class="dummy-box" style="margin-bottom:1rem;">
+          <div class="dummy-label">🧠 Why ambulances sound different as they pass</div>
+          <p>When a source of sound moves TOWARD you, it "bunches up" the waves in front — you hear a HIGHER pitch. When it moves AWAY, waves spread out — you hear a LOWER pitch. The source's actual frequency doesn't change; it's the compression/stretching of waves that changes what you hear. This also applies to light! Stars moving toward us appear bluer (blueshift), stars moving away appear redder (redshift) — used to measure the expansion of the universe!</p>
+        </div>
+        <canvas id="dopplerCanvas" width="580" height="200" style="background:#0d0d18;border-radius:8px;max-width:100%;"></canvas>
+        <div class="controls">
+          <div class="control-group">
+            <label>Source Speed</label>
+            <input type="range" id="dopplerSpeed" min="0" max="0.7" step="0.05" value="0.3"/>
+            <span class="value-display" id="dopplerSpeedVal">0.3× wave speed</span>
+          </div>
+          <div class="control-group" style="justify-content:flex-end;align-items:flex-start;padding-top:1.5rem;">
+            <button class="btn" onclick="startDoppler()">▶ Animate</button>
+            <button class="btn red" onclick="stopDoppler()" style="margin-top:0.5rem;">⏹ Stop</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOUND -->
+  <div class="section">
+    <h2 class="section-title">Sound Waves — Key Facts</h2>
+    <div class="concept-grid">
+      <div class="concept-box">
+        <h4>Sound needs a medium</h4>
+        <p>Sound is a mechanical wave (longitudinal). It needs particles to vibrate. No particles = no sound. That's why you can't hear explosions in space! Sound travels faster in solids > liquids > gases.</p>
+      </div>
+      <div class="concept-box">
+        <h4>Speed of Sound</h4>
+        <p>In air at room temperature: ~340 m/s. Increases with temperature (warmer = faster). In water: ~1480 m/s. In steel: ~5000 m/s. The denser and more elastic the medium, the faster.</p>
+      </div>
+      <div class="concept-box">
+        <h4>Resonance</h4>
+        <p>When you drive a system at its natural frequency, the amplitude grows dramatically. Swing at just the right timing → huge swings. The Tacoma Narrows Bridge collapsed from wind resonance in 1940!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRACTICE -->
+  <div class="section" id="quiz-section">
+    <h2 class="section-title">📝 Practice Questions — Waves</h2>
+    <div class="quiz-box">
+      <div class="quiz-question">Q1: A wave has a frequency of 250 Hz and a wavelength of 1.36 m. What is the speed of this wave?</div>
+      <div class="quiz-options">
+        <button class="quiz-option" data-correct="false">(A) 184 m/s</button>
+        <button class="quiz-option" data-correct="true">(B) 340 m/s</button>
+        <button class="quiz-option" data-correct="false">(C) 0.0054 m/s</button>
+        <button class="quiz-option" data-correct="false">(D) 250 m/s</button>
+      </div>
+      <div class="quiz-feedback">✅ v = fλ = 250 × 1.36 = 340 m/s. That's the speed of sound in air at room temperature — a common sanity check!</div>
+    </div>
+    <div class="quiz-box">
+      <div class="quiz-question">Q2: Light travels from air into glass and slows down. How does the wavelength change? (Frequency stays the same.)</div>
+      <div class="quiz-options">
+        <button class="quiz-option" data-correct="false">(A) Wavelength increases</button>
+        <button class="quiz-option" data-correct="true">(B) Wavelength decreases</button>
+        <button class="quiz-option" data-correct="false">(C) Wavelength stays the same</button>
+        <button class="quiz-option" data-correct="false">(D) Cannot be determined</button>
+      </div>
+      <div class="quiz-feedback">✅ v = fλ. If f is constant and v decreases (slower in glass), then λ must also decrease. Wavelength and speed change together when crossing media; frequency never changes!</div>
+    </div>
+    <div class="quiz-box">
+      <div class="quiz-question">Q3 (From 2025 sample): A concave mirror has a car bulb at its focal point. What is the purpose of the mirror?</div>
+      <div class="quiz-options">
+        <button class="quiz-option" data-correct="true">(A) Transform electrical energy to light energy / Redirect emitted light from the bulb to the front of the car</button>
+        <button class="quiz-option" data-correct="false">(B) Transform electrical energy to light energy / Increase the amount of light the bulb produces</button>
+        <button class="quiz-option" data-correct="false">(C) Transform mechanical energy to light energy / Redirect emitted light</button>
+        <button class="quiz-option" data-correct="false">(D) Transform mechanical to light energy / Increase brightness</button>
+      </div>
+      <div class="quiz-feedback">✅ From the actual automotive optics cluster! The bulb converts electrical→light. The concave mirror reflects/redirects the diverging light into a focused beam forward. It doesn't create more energy, it redirects existing light.</div>
+    </div>
+  </div>
+
+  <div class="page-nav">
+    <a href="energy.html">← Energy</a>
+    <a href="modern.html">Modern Physics →</a>
+  </div>
+</div>
+<script src="nav.js"></script>
+<script>
+// ===== WAVE BUILDER =====
+const waveCtx = document.getElementById('waveCanvas').getContext('2d');
+const WW = document.getElementById('waveCanvas').width, WH = document.getElementById('waveCanvas').height;
+let waveAnimId, waveT = 0;
+
+function animateWave() {
+  const freq = parseFloat(document.getElementById('waveFreq').value);
+  const amp = parseFloat(document.getElementById('waveAmp').value);
+  const speed = parseFloat(document.getElementById('waveSpeed').value);
+  const type = document.getElementById('waveType').value;
+  const lambda = speed / freq;
+
+  document.getElementById('waveFreqVal').textContent = freq.toFixed(1) + ' Hz';
+  document.getElementById('waveAmpVal').textContent = amp;
+  document.getElementById('waveSpeedVal').textContent = speed + ' m/s';
+  document.getElementById('waveInfo').innerHTML =
+    `<span style="color:#00f5d4">λ</span> = v/f = ${speed}/${freq.toFixed(1)} = <strong>${lambda.toFixed(1)} m</strong> &nbsp;|&nbsp; ` +
+    `<span style="color:#ffd166">T</span> = 1/f = <strong>${(1/freq).toFixed(2)} s</strong> &nbsp;|&nbsp; ` +
+    `<span style="color:#a29bfe">v</span> = ${speed} m/s`;
+
+  waveCtx.clearRect(0, 0, WW, WH);
+
+  if (type === 'transverse') {
+    // Transverse wave
+    const k = 2 * Math.PI / (lambda * 30);
+    const omega = 2 * Math.PI * freq;
+    waveCtx.beginPath();
+    for (let x = 0; x < WW; x++) {
+      const y = WH/2 + amp * Math.sin(k * x - omega * waveT);
+      x === 0 ? waveCtx.moveTo(x, y) : waveCtx.lineTo(x, y);
+    }
+    waveCtx.strokeStyle = '#00f5d4';
+    waveCtx.lineWidth = 3;
+    waveCtx.shadowColor = '#00f5d4';
+    waveCtx.shadowBlur = 8;
+    waveCtx.stroke();
+    waveCtx.shadowBlur = 0;
+
+    // Equilibrium line
+    waveCtx.beginPath(); waveCtx.moveTo(0, WH/2); waveCtx.lineTo(WW, WH/2);
+    waveCtx.strokeStyle = '#1a1a28'; waveCtx.lineWidth = 1; waveCtx.stroke();
+
+    // Labels
+    const firstCrest = Math.asin(1)/k + 0;
+    waveCtx.fillStyle = '#ffd166'; waveCtx.font = '10px Space Mono, monospace'; waveCtx.textAlign = 'center';
+    waveCtx.fillText('←— λ —→', WW/2, 15);
+    waveCtx.fillStyle = '#a29bfe'; waveCtx.textAlign = 'right';
+    waveCtx.fillText('A (amp)', WW - 10, WH/2 - amp - 5);
+
+  } else {
+    // Longitudinal wave (compressions/rarefactions)
+    const numLines = 40;
+    const k2 = 2 * Math.PI / numLines;
+    const omega2 = 2 * Math.PI * freq * 0.5;
+    for (let i = 0; i < numLines; i++) {
+      const baseX = (i / numLines) * WW;
+      const displacement = amp * 0.4 * Math.sin(k2 * i * 2 - omega2 * waveT);
+      const x = baseX + displacement;
+      const density = Math.abs(Math.sin(k2 * i * 2 - omega2 * waveT));
+      waveCtx.strokeStyle = `rgba(0,245,212,${0.3 + density * 0.7})`;
+      waveCtx.lineWidth = 2;
+      waveCtx.beginPath();
+      waveCtx.moveTo(x, WH * 0.25);
+      waveCtx.lineTo(x, WH * 0.75);
+      waveCtx.stroke();
+    }
+    waveCtx.fillStyle = '#ffd166'; waveCtx.font = '11px Space Mono, monospace'; waveCtx.textAlign = 'center';
+    waveCtx.fillText('Compression', WW * 0.15, WH - 10);
+    waveCtx.fillText('Rarefaction', WW * 0.4, WH - 10);
+    waveCtx.fillStyle = '#888899';
+    waveCtx.fillText('→ Direction of wave travel', WW/2, 15);
+  }
+
+  waveT += 0.016;
+  waveAnimId = requestAnimationFrame(animateWave);
+}
+
+['waveFreq','waveAmp','waveSpeed','waveType'].forEach(id => {
+  document.getElementById(id).addEventListener('input', () => {});
+});
+animateWave();
+
+// ===== MIRROR SIMULATOR =====
+const mirrorCtx = document.getElementById('mirrorCanvas').getContext('2d');
+const MW = document.getElementById('mirrorCanvas').width, MH = document.getElementById('mirrorCanvas').height;
+const mF = 80; // focal length in px
+
+function drawMirror() {
+  const type = document.getElementById('mirrorType').value;
+  const doMult = parseFloat(document.getElementById('objDist').value);
+  document.getElementById('objDistVal').textContent = doMult.toFixed(1) + '× focal length';
+
+  mirrorCtx.clearRect(0, 0, MW, MH);
+
+  const centerX = MW * 0.55, centerY = MH/2;
+  const f = type === 'concave' ? mF : -mF;
+  const do_ = doMult * mF;
+
+  // Mirror surface (arc)
+  mirrorCtx.beginPath();
+  if (type === 'concave') {
+    mirrorCtx.arc(centerX + 60, centerY, 120, Math.PI * 0.65, Math.PI * 1.35);
+  } else {
+    mirrorCtx.arc(centerX - 60, centerY, 120, -Math.PI * 0.35, Math.PI * 0.35);
+  }
+  mirrorCtx.strokeStyle = '#a29bfe';
+  mirrorCtx.lineWidth = 4;
+  mirrorCtx.stroke();
+
+  // Principal axis
+  mirrorCtx.beginPath(); mirrorCtx.moveTo(20, centerY); mirrorCtx.lineTo(MW - 20, centerY);
+  mirrorCtx.strokeStyle = '#2a2a3a'; mirrorCtx.lineWidth = 1; mirrorCtx.stroke();
+
+  // Focal point
+  mirrorCtx.beginPath();
+  mirrorCtx.arc(centerX - f, centerY, 5, 0, Math.PI * 2);
+  mirrorCtx.fillStyle = '#ffd166';
+  mirrorCtx.fill();
+  mirrorCtx.fillStyle = '#ffd166'; mirrorCtx.font = '11px Space Mono, monospace'; mirrorCtx.textAlign = 'center';
+  mirrorCtx.fillText('F', centerX - f, centerY - 12);
+
+  // Object
+  const objX = centerX - do_;
+  if (objX < 20) { mirrorCtx.fillStyle = '#ff6b6b'; mirrorCtx.font = '11px Space Mono, monospace'; mirrorCtx.textAlign = 'center'; mirrorCtx.fillText('Object too close!', centerX, 20); return; }
+  const objH = 60;
+  mirrorCtx.beginPath();
+  mirrorCtx.moveTo(objX, centerY);
+  mirrorCtx.lineTo(objX, centerY - objH);
+  mirrorCtx.strokeStyle = '#00f5d4'; mirrorCtx.lineWidth = 3; mirrorCtx.stroke();
+  mirrorCtx.fillStyle = '#00f5d4'; mirrorCtx.font = '700 18px', mirrorCtx.fillText('▲', objX, centerY - objH - 2);
+
+  // Image calculation: 1/di = 1/f - 1/do
+  const di = 1 / (1/f - 1/do_);
+  const hi = -objH * (di / do_);
+
+  const imgX = centerX - di;
+  const imgY = centerY - hi;
+
+  // Draw image
+  if (Math.abs(di) < 600 && imgX > 0 && imgX < MW) {
+    mirrorCtx.beginPath();
+    mirrorCtx.moveTo(imgX, centerY);
+    mirrorCtx.lineTo(imgX, centerY - hi);
+    mirrorCtx.strokeStyle = di > 0 ? '#ffd166' : 'rgba(255,209,102,0.4)';
+    mirrorCtx.lineWidth = 2;
+    mirrorCtx.setLineDash(di > 0 ? [] : [4, 4]);
+    mirrorCtx.stroke();
+    mirrorCtx.setLineDash([]);
+  }
+
+  // Info
+  const imageType = di > 0 ? 'Real' : 'Virtual';
+  const orientation = hi > 0 ? 'Inverted' : 'Upright';
+  const magnification = Math.abs(hi / objH).toFixed(2);
+  document.getElementById('mirrorResult').innerHTML =
+    `<span style="color:#a29bfe">Image distance:</span> ${Math.abs(di).toFixed(1)} px (${di > 0 ? 'in front' : 'behind mirror'}) &nbsp;|&nbsp; ` +
+    `<span style="color:#ffd166">Image type:</span> ${imageType} &nbsp;|&nbsp; ` +
+    `<span style="color:#00f5d4">Orientation:</span> ${orientation} &nbsp;|&nbsp; ` +
+    `<span style="color:#ff6b6b">Magnification:</span> ${magnification}×`;
+}
+
+document.getElementById('objDist').addEventListener('input', drawMirror);
+document.getElementById('mirrorType').addEventListener('change', drawMirror);
+drawMirror();
+
+// ===== EM SPECTRUM =====
+const emCtx = document.getElementById('emCanvas').getContext('2d');
+const EW = document.getElementById('emCanvas').width, EH = document.getElementById('emCanvas').height;
+const types = ['Radio','Microwave','Infrared','VISIBLE','Ultraviolet','X-ray','Gamma'];
+const colors = ['#4444ff','#00ccff','#ff8800','none','#9900ff','#cc00cc','#ff0000'];
+const widths = [0.2,0.15,0.15,0.15,0.1,0.12,0.13];
+let cumX = 20;
+types.forEach((t, i) => {
+  const w = (EW - 40) * widths[i];
+  if (t === 'VISIBLE') {
+    const grad = emCtx.createLinearGradient(cumX, 0, cumX + w, 0);
+    grad.addColorStop(0, '#ff0000'); grad.addColorStop(0.17, '#ff7700');
+    grad.addColorStop(0.33, '#ffff00'); grad.addColorStop(0.5, '#00ff00');
+    grad.addColorStop(0.67, '#0000ff'); grad.addColorStop(1, '#8b00ff');
+    emCtx.fillStyle = grad;
+  } else {
+    emCtx.fillStyle = colors[i] + '44';
+  }
+  emCtx.fillRect(cumX, 30, w, EH - 60);
+  emCtx.strokeStyle = '#2a2a3a'; emCtx.lineWidth = 1;
+  emCtx.strokeRect(cumX, 30, w, EH - 60);
+  emCtx.fillStyle = t === 'VISIBLE' ? '#fff' : '#888899';
+  emCtx.font = `${t==='VISIBLE'?'700 ':''} 10px Syne, sans-serif`;
+  emCtx.textAlign = 'center';
+  emCtx.fillText(t, cumX + w/2, EH/2 + 4);
+  cumX += w;
+});
+emCtx.fillStyle = '#555566'; emCtx.font = '10px Space Mono, monospace'; emCtx.textAlign = 'left';
+emCtx.fillText('← Long wavelength, Low frequency, Low energy', 20, 18);
+emCtx.textAlign = 'right';
+emCtx.fillText('Short wavelength, High frequency, High energy →', EW - 20, 18);
+emCtx.textAlign = 'left';
+emCtx.fillText('← Low energy (Radio)', 20, EH - 5);
+emCtx.textAlign = 'right';
+emCtx.fillText('High energy (Gamma) →', EW - 20, EH - 5);
+
+// ===== DOPPLER =====
+const doppCtx = document.getElementById('dopplerCanvas').getContext('2d');
+const DW = document.getElementById('dopplerCanvas').width, DH = document.getElementById('dopplerCanvas').height;
+let doppAnimId, doppT = 0, doppRunning = false;
+
+document.getElementById('dopplerSpeed').addEventListener('input', e => {
+  document.getElementById('dopplerSpeedVal').textContent = e.target.value + '× wave speed';
+});
+
+function stopDoppler() { doppRunning = false; cancelAnimationFrame(doppAnimId); }
+function startDoppler() {
+  doppRunning = true; doppT = 0;
+  const waves = [];
+  const sourceSpeed = parseFloat(document.getElementById('dopplerSpeed').value);
+  let sourceX = 80;
+  let lastWaveT = 0;
+  const waveInterval = 1;
+  const waveSpeed = 60;
+
+  function frame() {
+    doppCtx.clearRect(0, 0, DW, DH);
+    doppT += 0.016;
+
+    // Move source
+    sourceX = 80 + (DW - 160) * 0.5 * (1 - Math.cos(doppT * sourceSpeed * Math.PI));
+    if (sourceX > DW - 40) sourceX = DW - 40;
+
+    // Emit waves
+    if (doppT - lastWaveT > waveInterval / 3) {
+      waves.push({ cx: sourceX, cy: DH/2, r: 0, t: doppT });
+      lastWaveT = doppT;
+    }
+
+    // Draw waves
+    waves.forEach(w => {
+      w.r = (doppT - w.t) * waveSpeed;
+      if (w.r < DW) {
+        doppCtx.beginPath();
+        doppCtx.arc(w.cx, w.cy, w.r, 0, Math.PI * 2);
+        const alpha = Math.max(0, 1 - w.r / (DW / 1.5));
+        doppCtx.strokeStyle = `rgba(0,245,212,${alpha * 0.6})`;
+        doppCtx.lineWidth = 1.5;
+        doppCtx.stroke();
+      }
+    });
+
+    // Source
+    doppCtx.beginPath();
+    doppCtx.arc(sourceX, DH/2, 12, 0, Math.PI * 2);
+    doppCtx.fillStyle = '#ff6b6b';
+    doppCtx.shadowColor = '#ff6b6b'; doppCtx.shadowBlur = 12;
+    doppCtx.fill(); doppCtx.shadowBlur = 0;
+    doppCtx.fillStyle = '#fff'; doppCtx.font = '700 10px Syne, sans-serif'; doppCtx.textAlign = 'center';
+    doppCtx.fillText('🔊', sourceX, DH/2 + 4);
+
+    // Labels
+    doppCtx.fillStyle = '#a29bfe'; doppCtx.font = '11px Space Mono, monospace';
+    doppCtx.textAlign = 'left'; doppCtx.fillText('← Compressed waves (higher pitch)', 10, 20);
+    doppCtx.fillStyle = '#ffd166'; doppCtx.textAlign = 'right'; doppCtx.fillText('Spread out waves (lower pitch) →', DW - 10, 20);
+
+    if (doppRunning && sourceX < DW - 60) doppAnimId = requestAnimationFrame(frame);
+  }
+  frame();
+}
+</script>
+</body>
+</html>

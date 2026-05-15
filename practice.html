@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Practice Exam — Physics Regents 2026</title>
+<link rel="stylesheet" href="style.css"/>
+<style>
+.cluster-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 2.5rem;
+}
+.cluster-header {
+  background: var(--bg3);
+  padding: 1.25rem 1.75rem;
+  border-bottom: 1px solid var(--border);
+}
+.cluster-header .cluster-tag {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 0.4rem;
+  display: block;
+}
+.cluster-header h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; }
+.cluster-header p  { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
+.cluster-body { padding: 1.75rem; }
+.cluster-question { margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border); }
+.cluster-question:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.cluster-question .q-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.6rem;
+}
+.cluster-question .q-stem { font-size: 0.95rem; font-weight: 600; margin-bottom: 1rem; line-height: 1.6; }
+.cr-input {
+  width: 100%;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.9rem;
+  resize: vertical;
+  min-height: 80px;
+  transition: border-color 0.2s;
+}
+.cr-input:focus { outline: none; border-color: var(--accent); }
+.show-answer-btn {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  padding: 0.4rem 0.9rem;
+  border-radius: 6px;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.8rem;
+  cursor: pointer;
+  margin-top: 0.75rem;
+  transition: all 0.2s;
+}
+.show-answer-btn:hover { border-color: var(--accent); color: var(--accent); }
+.answer-reveal {
+  display: none;
+  margin-top: 0.75rem;
+  background: rgba(0,245,212,0.05);
+  border: 1px solid rgba(0,245,212,0.15);
+  border-radius: 8px;
+  padding: 1rem;
+  font-size: 0.88rem;
+  line-height: 1.8;
+  color: var(--text-muted);
+}
+.answer-reveal.show { display: block; }
+.score-bar {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+.score-stat { text-align: center; }
+.score-stat .num { font-size: 2rem; font-weight: 800; color: var(--accent); font-family: 'Space Mono', monospace; }
+.score-stat .lbl { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">⚛ PHYSICS REGENTS 2026</a>
+  <ul class="nav-links">
+    <li><a href="forces.html">Forces</a></li>
+    <li><a href="energy.html">Energy</a></li>
+    <li><a href="waves.html">Waves</a></li>
+    <li><a href="modern.html">Modern</a></li>
+    <li><a href="engineering.html">Engineering</a></li>
+    <li><a href="formulas.html">Formulas</a></li>
+    <li><a href="practice.html">Practice</a></li>
+  </ul>
+</nav>
+<div class="page-wrapper">
+  <div class="page-header">
+    <span class="tag">Official-Style Sample Clusters · Modeled on 2025 NYSED Materials</span>
+    <h1>📝 Practice Exam</h1>
+    <p>Authentic cluster-style questions just like the real 2026 exam. Each cluster anchors multiple questions to one real-world phenomenon. Try the questions yourself, then reveal the model answers.</p>
+  </div>
+
+  <div class="score-bar">
+    <div class="score-stat"><div class="num" id="scoreCorrect">0</div><div class="lbl">Correct</div></div>
+    <div class="score-stat"><div class="num" id="scoreTotal">0</div><div class="lbl">Answered</div></div>
+    <div class="score-stat"><div class="num" id="scorePct">—</div><div class="lbl">Score</div></div>
+    <div style="flex:1;">
+      <div class="progress-bar" style="height:8px;"><div class="progress-fill" id="scoreProgressBar" style="width:0%;"></div></div>
+      <p style="font-size:0.8rem;color:var(--text-muted);margin-top:0.5rem;">65% = passing. 85%+ = you're ready. Click MC options to score automatically. CR questions: click "Show Answer" after writing your own.</p>
+    </div>
+    <button class="btn red" onclick="resetAll()">🔄 Reset All</button>
+  </div>
+
+  <!-- ===== CLUSTER 1: BUNGEE JUMPING ===== -->
+  <div class="cluster-box">
+    <div class="cluster-header">
+      <span class="cluster-tag">Cluster 1 · Forces &amp; Energy · ~8 points</span>
+      <h3>🪂 Extreme Bungee Jump — Macau Tower, China</h3>
+      <p>The Macau Tower bungee jump is 233 m high — one of the world's tallest. A 60.0 kg jumper steps off the platform connected to a bungee cord with spring constant k = 40 N/m. The cord begins stretching after the jumper falls 100 m (the cord's natural length). Assume g = 9.8 m/s² and ignore air resistance.</p>
+    </div>
+    <div class="cluster-body">
+
+      <div class="cluster-question">
+        <div class="q-label">Question 1 · Multiple Choice · 1 pt · Energy</div>
+        <div class="q-stem">What is the gravitational potential energy of the Earth-jumper system when the jumper is at the top of the platform, taking the lowest point of the jump as the reference level (h = 0)?</div>
+        <div class="quiz-options" id="q1-opts">
+          <button class="quiz-option" data-correct="false" onclick="scoreQ(this,0)">(A) 5,880 J</button>
+          <button class="quiz-option" data-correct="false" onclick="scoreQ(this,0)">(B) 58,800 J</button>
+          <button class="quiz-option" data-correct="true"  onclick="scoreQ(this,0)">(C) 137,004 J</button>
+          <button class="quiz-option" data-correct="false" onclick="scoreQ(this,0)">(D) 1,370,040 J</button>
+        </div>
+        <button class="show-answer-btn" onclick="toggleAnswer('a1')">Show Solution</button>
+        <div class="answer-reveal" id="a1">
+          <strong style="color:var(--accent);">Answer: C — 137,004 J</strong><br><br>
+          PE = mgh = (60.0 kg)(9.8 m/s²)(233 m) = <strong>137,004 J ≈ 137,000 J</strong><br>
+          h = 233 m because the reference level is the lowest point, 233 m below the platform.
+        </div>
+      </div>
+
+      <div class="cluster-question">
+        <div class="q-label">Question 2 · Multiple Choice · 1 pt · Energy Transformation</div>
+        <div class="q-stem">At the lowest point of the jump, the jumper is momentarily at rest. Which equation correctly represents the energy transformation from top to lowest point?</div>
+        <div class="quiz-options">
+          <button class="quiz-option" data-correct="false" onclick="scoreQ(this,1)">(A) mgh = ½mv²</button>
+          <button class="quiz-option" data-correct="true"  onclick="scoreQ(this,1)">(B) mgh = ½kx²</button>
+          <button class="quiz-option" data-correct="false" onclick="scoreQ(this,1)">(C) ½mv² = ½kx²</button>
+          <button class="quiz-option" data-correct="false" onclick="scoreQ(this,1)">(D) mgh = mgh</button>
+        </div>
+        <button class="show-answer-btn" onclick="toggleAnswer('a2')">Show Solution</button>
+        <div class="answer-reveal" id="a2">
+          <strong style="color:var(--accent);">Answer: B — mgh = ½kx²</strong><br><br>
+          At the lowest point, the jumper is <strong>momentarily at rest</strong> → KE = 0.<br>
+          The gravitational PE from the top has been entirely converted to <strong>elastic PE</strong> in the bungee cord.<br>
+          So: mgh = ½kx²<br>
+          This is from the <em>actual 2025 NYSED sample cluster</em>!
+        </div>
+      </div>
+
+      <div class="cluster-question">
+        <div class="q-label">Question 3 · Constructed Response · 2 pts · Calculation</div>
+        <div class="q-stem">The cord has a natural length of 100 m and k = 40 N/m. Calculate the maximum stretch (x) of the bungee cord. Show all work including formula, substitution, and units.</div>
+        <textarea class="cr-input" placeholder="Write your solution here... Formula → substitute → solve"></textarea>
+        <button class="show-answer-btn" onclick="toggleAnswer('a3')">Show Model Answer</button>
+        <div class="answer-reveal" id="a3">
+          <strong style="color:var(--accent);">Model Answer (2 pts)</strong><br><br>
+          <strong>[1 pt — setup]</strong> At lowest point, all gravitational PE → elastic PE:<br>
+          mgh = ½kx²<br><br>
+          <strong>[1 pt — calculation with units]</strong><br>
+          (60.0 kg)(9.8 m/s²)(233 m) = ½(40 N/m)(x²)<br>
+          137,004 J = 20x²<br>
+          x² = 6,850.2 m²<br>
+          x = <strong>82.8 m</strong><br><br>
+          Check: cord stretches 82.8 m from natural length 100 m → total length = 182.8 m &lt; 233 m ✅ (jumper doesn't hit ground)
+        </div>
+      </div>
+
+      <div class="cluster-question">
+        <div class="q-label">Question 4 · Constructed Response · 2 pts · Engineering</div>
+        <div class="q-stem">The operator wants to maximize the jumper's safety while maintaining an exciting experience. They can use a stiffer cord (higher k) or a longer cord. Describe one trade-off of each option using physics reasoning.</div>
+        <textarea class="cr-input" placeholder="Trade-off of stiffer cord: ____. Trade-off of longer cord: ____"></textarea>
+        <button class="show-answer-btn" onclick="toggleAnswer('a4')">Show Model Answer</button>
+        <div class="answer-reveal" id="a4">
+          <strong style="color:var(--accent);">Model Answer (2 pts)</strong><br><br>
+          <strong>[1 pt] Stiffer cord (higher k):</strong> Stores elastic PE more quickly and stops the jumper in a shorter distance, reducing ground risk. However, it creates a larger deceleration force on the jumper (F = kx) — this could cause injury if too stiff. Trade-off: safer from hitting ground vs. higher peak force on body.<br><br>
+          <strong>[1 pt] Longer cord:</strong> Provides a more "freefall" feel (more exciting) and a gentler stop over a longer distance (lower peak force). However, a longer cord increases the risk of the jumper reaching the ground if stretched too much. Trade-off: more exciting and gentler vs. greater ground-strike risk.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== CLUSTER 2: CAR HEADLIGHTS ===== -->
+  <div class="cluster-box">
+    <div class="cluster-header">
+      <span class="cluster-tag">Cluster 2 · Waves &amp; Engineering · ~6 points</span>
+      <h3>🚗 Automotive Optics — How Headlights Work</h3>
+      <p>Modern car headlights use a halogen or LED bulb placed at the focal point of a concave (parabolic) reflector mirror. The mirror redirects light from the bulb into a focused beam pointing forward. Engineers must balance beam distance, width, and energy efficiency.</p>
+    </div>
+    <div class="cluster-body">
+
+      <div class="cluster-question">
+        <div class="q-label">Question 1 · Multiple Choice · 1 pt · Energy + Optics</div>
+        <div class="q-stem">Which row correctly identifies the energy transformation in the bulb AND the purpose of the concave mirror?</div>
+        <div class="quiz-options">
+          <button class="quiz-option" data-correct="true"  onclick="scoreQ(this,2)">(A) Electrical→Light energy / Redirects diverging light into a forward beam</button>
+          <button class="quiz-option" data-correct="false" onclick="scoreQ(this,2)">(B) Electrical→Light energy / Increases the total amount of light produced</button>
+          <button class="quiz-option" data-correct="false" onclick="scoreQ(this,2)">(C) Mechanical→Light energy / Redirects diverging light into a forward beam</button>
+          <button class="quiz-option" data-correct="false" onclick="scoreQ(this,2)">(D) Chemical→Light energy / Increases brightness by focusing light</button>
+        </div>
+        <button class="show-answer-btn" onclick="toggleAnswer('a5')">Show Solution</button>
+        <div class="answer-reveal" id="a5">
+          <strong style="color:var(--accent);">Answer: A</strong> — from the actual 2025 NYSED sample!<br><br>
+          Bulb: electrical → light (+ heat). Mirror: does NOT create new light. It <em>redirects</em> the already-produced light into a useful forward beam using the law of reflection. A bulb at the focal point of a concave mirror produces parallel reflected rays pointing forward.
+        </div>
+      </div>
+
+      <div class="cluster-question">
+        <div class="q-label">Question 2 · Multiple Choice · 1 pt · Reflection</div>
+        <div class="q-stem">A ray of light from the bulb hits the concave mirror at 35° from the normal to the mirror surface. At what angle does it reflect?</div>
+        <div class="quiz-options">
+          <button class="quiz-option" data-correct="false" onclick="scoreQ(this,3)">(A) 17.5°</button>
+          <button class="quiz-option" data-correct="true"  onclick="scoreQ(this,3)">(B) 35°</button>
+          <button class="quiz-option" data-correct="false" onclick="scoreQ(this,3)">(C) 55°</button>
+          <button class="quiz-option" data-correct="false" onclick="scoreQ(this,3)">(D) 70°</button>
+        </div>
+        <button class="show-answer-btn" onclick="toggleAnswer('a6')">Show Solution</button>
+        <div class="answer-reveal" id="a6">
+          <strong style="color:var(--accent);">Answer: B — 35°</strong><br><br>
+          Law of Reflection: θ<sub>i</sub> = θ<sub>r</sub>. The angle of incidence equals the angle of reflection, BOTH measured from the normal (perpendicular to the surface). 35° in → 35° out. Simple!
+        </div>
+      </div>
+
+      <div class="cluster-question">
+        <div class="q-label">Question 3 · Constructed Response · 2 pts · Engineering Design</div>
+        <div class="q-stem">Engineers are testing two headlight designs. Design X uses a small, deep concave mirror (focal length = 8 cm). Design Y uses a large, shallow concave mirror (focal length = 20 cm). Both use the same LED bulb. Describe which design produces a tighter, more focused forward beam and explain WHY using the physics of concave mirrors.</div>
+        <textarea class="cr-input" placeholder="Which design? Why, in terms of concave mirror physics?"></textarea>
+        <button class="show-answer-btn" onclick="toggleAnswer('a7')">Show Model Answer</button>
+        <div class="answer-reveal" id="a7">
+          <strong style="color:var(--accent);">Model Answer (2 pts)</strong><br><br>
+          <strong>[1 pt — claim]</strong> Design X (shorter focal length, deeper mirror) produces a tighter, more focused beam.<br><br>
+          <strong>[1 pt — reasoning]</strong> A concave mirror with a shorter focal length has stronger curvature. When the bulb is placed at the focal point, reflected rays leave the mirror parallel to the principal axis (forward). The deeper curvature of Design X captures more of the diverging rays from the bulb and redirects them more precisely forward, producing a tighter, longer-reaching beam. Design Y's shallower curvature (longer focal length) captures fewer diverging rays and produces a wider, more dispersed beam.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== CLUSTER 3: ROLLER COASTER ===== -->
+  <div class="cluster-box">
+    <div class="cluster-header">
+      <span class="cluster-tag">Cluster 3 · Energy &amp; Forces · ~7 points</span>
+      <h3>🎢 Roller Coaster Physics — The Steel Curtain</h3>
+      <p>The Steel Curtain at Kennywood Park reaches a maximum height of 68 m and a top speed of 37 m/s at the bottom of its first drop. A 1,200 kg train with riders starts from rest at the top. The track has several hills of different heights after the first drop.</p>
+    </div>
+    <div class="cluster-body">
+
+      <div class="cluster-question">
+        <div class="q-label">Question 1 · Multiple Choice · 1 pt · Energy Conservation</div>
+        <div class="q-stem">Assuming no friction, which expression gives the speed of the train at the bottom of the first 68 m drop?</div>
+        <div class="quiz-options">
+          <button class="quiz-option" data-correct="false" onclick="scoreQ(this,4)">(A) v = mgh</button>
+          <button class="quiz-option" data-correct="false" onclick="scoreQ(this,4)">(B) v = √(gh)</button>
+          <button class="quiz-option" data-correct="true"  onclick="scoreQ(this,4)">(C) v = √(2gh)</button>
+          <button class="quiz-option" data-correct="false" onclick="scoreQ(this,4)">(D) v = 2gh/m</button>
+        </div>
+        <button class="show-answer-btn" onclick="toggleAnswer('a8')">Show Solution</button>
+        <div class="answer-reveal" id="a8">
+          <strong style="color:var(--accent);">Answer: C — v = √(2gh)</strong><br><br>
+          Conservation of energy (no friction): mgh = ½mv²<br>
+          Mass cancels! gh = ½v² → v² = 2gh → v = √(2gh)<br>
+          Check: v = √(2 × 9.8 × 68) = √(1332.8) ≈ 36.5 m/s ✅ (close to given 37 m/s — small difference due to friction)
+        </div>
+      </div>
+
+      <div class="cluster-question">
+        <div class="q-label">Question 2 · Constructed Response · 2 pts · Calculation</div>
+        <div class="q-stem">The coaster reaches 37 m/s at the bottom of the first drop. Calculate the kinetic energy of the 1,200 kg train at this point. Then calculate how high a frictionless second hill the train could climb using this KE. Show all work.</div>
+        <textarea class="cr-input" placeholder="Part 1: KE = ?   Part 2: max height h = ?"></textarea>
+        <button class="show-answer-btn" onclick="toggleAnswer('a9')">Show Model Answer</button>
+        <div class="answer-reveal" id="a9">
+          <strong style="color:var(--accent);">Model Answer (2 pts)</strong><br><br>
+          <strong>[1 pt — KE calculation]</strong><br>
+          KE = ½mv² = ½(1200 kg)(37 m/s)² = ½(1200)(1369) = <strong>821,400 J ≈ 8.21 × 10⁵ J</strong><br><br>
+          <strong>[1 pt — max height]</strong><br>
+          KE = mgh → h = KE/(mg) = 821,400 / (1200 × 9.8) = 821,400 / 11,760 = <strong>69.8 m ≈ 70 m</strong><br><br>
+          Note: This is slightly more than 68 m because v=37 m/s is slightly more than the ideal frictionless speed — the problem gives a real measured speed.
+        </div>
+      </div>
+
+      <div class="cluster-question">
+        <div class="q-label">Question 3 · Multiple Choice · 1 pt · Real-World Energy</div>
+        <div class="q-stem">In reality, the train cannot climb a hill as tall as the first drop. Which best explains this?</div>
+        <div class="quiz-options">
+          <button class="quiz-option" data-correct="false" onclick="scoreQ(this,5)">(A) Kinetic energy increases as the train moves</button>
+          <button class="quiz-option" data-correct="false" onclick="scoreQ(this,5)">(B) The train's mass decreases during the ride</button>
+          <button class="quiz-option" data-correct="true"  onclick="scoreQ(this,5)">(C) Friction converts some mechanical energy to thermal energy</button>
+          <button class="quiz-option" data-correct="false" onclick="scoreQ(this,5)">(D) Gravitational PE is not conserved on curved tracks</button>
+        </div>
+        <button class="show-answer-btn" onclick="toggleAnswer('a10')">Show Solution</button>
+        <div class="answer-reveal" id="a10">
+          <strong style="color:var(--accent);">Answer: C</strong><br><br>
+          Friction (from wheels, air resistance, brakes) converts mechanical energy (KE+PE) into thermal energy (heat). This energy leaves the system — it's not "lost" but it can't be converted back to mechanical energy. So the total usable mechanical energy decreases as the ride progresses. That's why every subsequent hill must be shorter than the previous one!
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== CLUSTER 4: ASTRONOMY ===== -->
+  <div class="cluster-box">
+    <div class="cluster-header">
+      <span class="cluster-tag">Cluster 4 · Earth &amp; Space · ~5 points</span>
+      <h3>🌌 Cosmic Redshift — Reading the Universe</h3>
+      <p>Astronomers studying distant galaxies use spectrometers to analyze the light reaching Earth. They compare the absorption line patterns from distant galaxies with those of known elements measured in laboratories on Earth. The table below shows hydrogen's Hα line at rest vs. observed from three galaxies.</p>
+      <div style="margin-top:0.75rem;" class="table-wrapper">
+        <table>
+          <thead><tr><th>Galaxy</th><th>Distance (Mpc)</th><th>Hα (lab)</th><th>Hα (observed)</th></tr></thead>
+          <tbody>
+            <tr><td>NGC 7331</td><td>15</td><td>656 nm</td><td>659 nm</td></tr>
+            <tr><td>M77</td><td>47</td><td>656 nm</td><td>666 nm</td></tr>
+            <tr><td>3C 273</td><td>749</td><td>656 nm</td><td>803 nm</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="cluster-body">
+
+      <div class="cluster-question">
+        <div class="q-label">Question 1 · Multiple Choice · 1 pt · Doppler/Redshift</div>
+        <div class="q-stem">All three galaxies show their Hα line at a longer wavelength than the lab value. What does this indicate about all three galaxies?</div>
+        <div class="quiz-options">
+          <button class="quiz-option" data-correct="false" onclick="scoreQ(this,6)">(A) All three are moving toward Earth</button>
+          <button class="quiz-option" data-correct="true"  onclick="scoreQ(this,6)">(B) All three are moving away from Earth</button>
+          <button class="quiz-option" data-correct="false" onclick="scoreQ(this,6)">(C) All three contain more hydrogen than the Sun</button>
+          <button class="quiz-option" data-correct="false" onclick="scoreQ(this,6)">(D) All three are hotter than the Sun</button>
+        </div>
+        <button class="show-answer-btn" onclick="toggleAnswer('a11')">Show Solution</button>
+        <div class="answer-reveal" id="a11">
+          <strong style="color:var(--accent);">Answer: B — moving away from Earth</strong><br><br>
+          Observed wavelength &gt; lab wavelength → wavelength is STRETCHED → Doppler redshift → source moving away. This is true for all three galaxies. In fact, nearly all galaxies in the universe show redshift — evidence for the expanding universe.
+        </div>
+      </div>
+
+      <div class="cluster-question">
+        <div class="q-label">Question 2 · Constructed Response · 2 pts · Pattern Analysis</div>
+        <div class="q-stem">Using the data table, describe the relationship between a galaxy's distance from Earth and the magnitude of its redshift. What does this relationship suggest about the universe?</div>
+        <textarea class="cr-input" placeholder="Describe the pattern in the data. What does it mean for the universe?"></textarea>
+        <button class="show-answer-btn" onclick="toggleAnswer('a12')">Show Model Answer</button>
+        <div class="answer-reveal" id="a12">
+          <strong style="color:var(--accent);">Model Answer (2 pts)</strong><br><br>
+          <strong>[1 pt — pattern]</strong> As galaxy distance increases, the redshift (shift in Hα wavelength) increases. NGC 7331 (15 Mpc) has a small shift of +3 nm. M77 (47 Mpc) has a larger shift of +10 nm. 3C 273 (749 Mpc) has an enormous shift of +147 nm. The relationship is that greater distance = greater redshift = faster recession speed. This is Hubble's Law: v = H₀d.<br><br>
+          <strong>[1 pt — implication]</strong> This relationship suggests the universe is expanding uniformly in all directions — farther galaxies recede faster, consistent with everything moving apart since the Big Bang. This is the primary observational evidence for the expanding universe model.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- EXAM TIPS BEFORE THE END -->
+  <div style="background:linear-gradient(135deg,rgba(0,245,212,0.06),rgba(162,155,254,0.06));border:1px solid rgba(0,245,212,0.2);border-radius:16px;padding:2rem;margin:2rem 0;">
+    <h3 style="font-size:1.1rem;margin-bottom:1rem;">🏁 Final Exam Countdown Checklist</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:0.75rem;font-size:0.85rem;color:var(--text-muted);">
+      <label style="display:flex;gap:0.5rem;align-items:flex-start;cursor:pointer;"><input type="checkbox" style="margin-top:0.2rem;accent-color:var(--accent);"> Learn the cluster format — read all Qs before answering any</label>
+      <label style="display:flex;gap:0.5rem;align-items:flex-start;cursor:pointer;"><input type="checkbox" style="margin-top:0.2rem;accent-color:var(--accent);"> Practice energy bar charts (PE/KE/elastic PE)</label>
+      <label style="display:flex;gap:0.5rem;align-items:flex-start;cursor:pointer;"><input type="checkbox" style="margin-top:0.2rem;accent-color:var(--accent);"> Draw free-body diagrams for every force problem</label>
+      <label style="display:flex;gap:0.5rem;align-items:flex-start;cursor:pointer;"><input type="checkbox" style="margin-top:0.2rem;accent-color:var(--accent);"> Always write formula → substitute with units → solve</label>
+      <label style="display:flex;gap:0.5rem;align-items:flex-start;cursor:pointer;"><input type="checkbox" style="margin-top:0.2rem;accent-color:var(--accent);"> Know the difference between elastic and inelastic collisions</label>
+      <label style="display:flex;gap:0.5rem;align-items:flex-start;cursor:pointer;"><input type="checkbox" style="margin-top:0.2rem;accent-color:var(--accent);"> Review redshift/blueshift and what they tell us about galaxies</label>
+      <label style="display:flex;gap:0.5rem;align-items:flex-start;cursor:pointer;"><input type="checkbox" style="margin-top:0.2rem;accent-color:var(--accent);"> Practice Snell's law problems with actual numbers</label>
+      <label style="display:flex;gap:0.5rem;align-items:flex-start;cursor:pointer;"><input type="checkbox" style="margin-top:0.2rem;accent-color:var(--accent);"> Know the photoelectric effect (frequency matters, not intensity)</label>
+      <label style="display:flex;gap:0.5rem;align-items:flex-start;cursor:pointer;"><input type="checkbox" style="margin-top:0.2rem;accent-color:var(--accent);"> Practice engineering trade-off explanations (J=FΔt safety device)</label>
+      <label style="display:flex;gap:0.5rem;align-items:flex-start;cursor:pointer;"><input type="checkbox" style="margin-top:0.2rem;accent-color:var(--accent);"> Remember units in every answer — always!</label>
+      <label style="display:flex;gap:0.5rem;align-items:flex-start;cursor:pointer;"><input type="checkbox" style="margin-top:0.2rem;accent-color:var(--accent);"> Review wave equation v=fλ and what stays constant crossing media</label>
+      <label style="display:flex;gap:0.5rem;align-items:flex-start;cursor:pointer;"><input type="checkbox" style="margin-top:0.2rem;accent-color:var(--accent);"> Complete all required lab investigations before exam day!</label>
+    </div>
+  </div>
+
+  <div class="page-nav">
+    <a href="formulas.html">← All Formulas</a>
+    <a href="index.html">🏠 Home</a>
+  </div>
+</div>
+
+<script src="nav.js"></script>
+<script>
+let scores = new Array(10).fill(null); // null=unanswered, true=correct, false=wrong
+
+function scoreQ(btn, qIndex) {
+  const box = btn.closest('.quiz-options');
+  if(box.classList.contains('answered')) return;
+  box.classList.add('answered');
+  const correct = btn.dataset.correct === 'true';
+  btn.classList.add(correct ? 'correct' : 'wrong');
+  if(!correct) {
+    box.querySelector('[data-correct="true"]').classList.add('correct');
+  }
+  scores[qIndex] = correct;
+  updateScore();
+}
+
+function updateScore() {
+  const answered = scores.filter(s => s !== null).length;
+  const correct  = scores.filter(s => s === true).length;
+  document.getElementById('scoreCorrect').textContent = correct;
+  document.getElementById('scoreTotal').textContent   = answered;
+  const pct = answered > 0 ? Math.round(correct/answered*100) : 0;
+  document.getElementById('scorePct').textContent = answered > 0 ? pct+'%' : '—';
+  document.getElementById('scoreProgressBar').style.width = (answered>0?pct:0)+'%';
+  document.getElementById('scoreProgressBar').style.background =
+    pct >= 85 ? 'linear-gradient(90deg,#00b894,#00f5d4)' :
+    pct >= 65 ? 'linear-gradient(90deg,#ffd166,#ff6b6b)' :
+    'linear-gradient(90deg,#ff6b6b,#d63031)';
+}
+
+function toggleAnswer(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('show');
+  const btn = el.previousElementSibling;
+  btn.textContent = el.classList.contains('show') ? 'Hide Solution' : 'Show Solution';
+}
+
+function resetAll() {
+  scores = new Array(10).fill(null);
+  document.querySelectorAll('.quiz-options').forEach(box => {
+    box.classList.remove('answered');
+    box.querySelectorAll('.quiz-option').forEach(btn => {
+      btn.classList.remove('correct','wrong');
+    });
+  });
+  document.querySelectorAll('.answer-reveal').forEach(el => el.classList.remove('show'));
+  document.querySelectorAll('.show-answer-btn').forEach(btn => {
+    btn.textContent = btn.textContent.includes('Model') ? 'Show Model Answer' : 'Show Solution';
+  });
+  updateScore();
+}
+</script>
+</body>
+</html>

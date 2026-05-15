@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Engineering & Space — Physics Regents 2026</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">⚛ PHYSICS REGENTS 2026</a>
+  <ul class="nav-links">
+    <li><a href="forces.html">Forces</a></li>
+    <li><a href="energy.html">Energy</a></li>
+    <li><a href="waves.html">Waves</a></li>
+    <li><a href="modern.html">Modern</a></li>
+    <li><a href="engineering.html">Engineering</a></li>
+    <li><a href="formulas.html">Formulas</a></li>
+    <li><a href="practice.html">Practice</a></li>
+  </ul>
+</nav>
+<div class="page-wrapper">
+  <div class="page-header">
+    <span class="tag">5–11% Engineering + 2–8% Earth &amp; Space · NEW 2026</span>
+    <h1>🛠️ Engineering Design &amp; Earth/Space</h1>
+    <p>Two brand-new topics on the 2026 exam. Engineering: evaluate solutions with constraints and trade-offs. Space: how EM radiation tells us about the universe.</p>
+  </div>
+
+  <div class="section">
+    <h2 class="section-title">Engineering Design — The New Exam Skill</h2>
+    <div class="dummy-box">
+      <div class="dummy-label">🧠 Engineers solve problems — but every solution involves trade-offs</div>
+      <p>The exam gives you a real-world problem (design a bumper, a helmet, a bungee cord) and asks you to evaluate solutions. Every solution has <strong>constraints</strong> (limits you can't break — like budget or material) and <strong>criteria</strong> (goals you want to hit — like absorbing maximum impact). You explain WHY one solution is better using physics.</p>
+    </div>
+    <div class="concept-grid">
+      <div class="concept-box"><h4>Criteria</h4><p>What the solution must accomplish. "Must stop a car in under 50 m." "Must weigh less than 5 kg." These are the success goals you optimize toward.</p></div>
+      <div class="concept-box"><h4>Constraints</h4><p>Non-negotiable limits. "Budget ≤ $500." "Must fit in 10cm space." "Must use recyclable materials." Cannot be violated.</p></div>
+      <div class="concept-box"><h4>Trade-offs</h4><p>Improving one thing makes another worse. Thicker bumper = more energy absorbed (safer) but heavier and costlier. Pick the best balance.</p></div>
+      <div class="concept-box"><h4>Optimization</h4><p>Adjust the design to get best performance within constraints. Change ONE variable at a time, compare results with data and graphs.</p></div>
+    </div>
+    <div class="callout exam">On the 2026 exam, engineering questions ALWAYS connect to a physics principle. Identify the underlying physics first (impulse? energy conservation? optics?), then apply it to the scenario.</div>
+  </div>
+
+  <!-- IMPULSE ENGINEERING SIM -->
+  <div class="section">
+    <h2 class="section-title">🎮 Interactive: Helmet &amp; Airbag Design (Impulse Engineering)</h2>
+    <div class="demo-container">
+      <div class="demo-header">Impulse = FΔt = Δp — Change time, change force!<span class="demo-tag">Interactive</span></div>
+      <div class="demo-body">
+        <div class="dummy-box" style="margin-bottom:1rem;">
+          <div class="dummy-label">🧠 The key insight behind ALL safety devices</div>
+          <p>If you have to stop a moving person (fixed Δp), you can use a BIG force for SHORT time (dangerous!) or a SMALL force for a LONG time (safe!). Helmets and airbags extend collision time → reduce peak force. Same impulse, way less damage.</p>
+        </div>
+        <canvas id="impulseCanvas" width="580" height="220" style="background:#0d0d18;border-radius:8px;max-width:100%;"></canvas>
+        <div class="controls">
+          <div class="control-group">
+            <label>Padding Thickness (cm)</label>
+            <input type="range" id="paddingThick" min="0.5" max="10" step="0.5" value="2" oninput="drawImpulseSim()"/>
+            <span class="value-display" id="paddingThickVal">2 cm</span>
+          </div>
+          <div class="control-group">
+            <label>Impact Speed (m/s)</label>
+            <input type="range" id="impactSpeed" min="1" max="15" value="8" oninput="drawImpulseSim()"/>
+            <span class="value-display" id="impactSpeedVal">8 m/s</span>
+          </div>
+          <div class="control-group">
+            <label>Mass (kg)</label>
+            <input type="range" id="impactMass" min="30" max="100" value="70" oninput="drawImpulseSim()"/>
+            <span class="value-display" id="impactMassVal">70 kg</span>
+          </div>
+        </div>
+        <div id="impulseResult" style="margin-top:1rem;background:var(--bg3);border-radius:8px;padding:1rem;font-family:'Space Mono',monospace;font-size:0.82rem;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHYSICS → ENGINEERING TABLE -->
+  <div class="section">
+    <h2 class="section-title">Physics Concepts in Engineering Contexts</h2>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Engineering Problem</th><th>Physics Concept</th><th>Key Idea</th></tr></thead>
+        <tbody>
+          <tr><td>Car crumple zones / airbags</td><td>Impulse-Momentum J=FΔt</td><td>Extend Δt → reduce peak F</td></tr>
+          <tr><td>Car brakes</td><td>Friction, Newton's 2nd Law</td><td>F_friction = μF_N; maximize without skidding</td></tr>
+          <tr><td>Headlights / mirrors</td><td>Reflection, optics</td><td>Concave mirror focuses diverging light into a beam</td></tr>
+          <tr><td>Solar panels</td><td>Photoelectric effect</td><td>Photons must exceed threshold frequency to free electrons</td></tr>
+          <tr><td>Noise-canceling headphones</td><td>Wave interference</td><td>Destructive interference cancels sound waves</td></tr>
+          <tr><td>Roller coasters</td><td>Energy conservation</td><td>PE (top) → KE (bottom); height determines max speed</td></tr>
+          <tr><td>Bungee cords / bridges</td><td>Elastic PE, Hooke's Law</td><td>Elastic PE = ½kx² stored in stretched material</td></tr>
+          <tr><td>Nuclear power plants</td><td>Fission, E=mc²</td><td>Controlled chain reaction → heat → steam → electricity</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- EARTH & SPACE -->
+  <div class="section">
+    <h2 class="section-title">🌌 Earth &amp; Space Systems — Brand New 2026 Topic</h2>
+    <div class="dummy-box">
+      <div class="dummy-label">🧠 We learn about the universe by analyzing light from space</div>
+      <p>We can't travel to stars — they're impossibly far. But the EM radiation they send contains a TON of info. Analyzing starlight tells us a star's temperature, composition, distance, and how fast it moves. Each element absorbs specific wavelengths → unique "fingerprint" of dark absorption lines in the spectrum.</p>
+    </div>
+    <div class="concept-grid">
+      <div class="concept-box"><h4>Redshift</h4><p>Galaxy moving AWAY → light waves stretched → longer wavelength → shifted red. Faster recession = more redshift. Nearly ALL galaxies are redshifted → universe expanding in all directions!</p></div>
+      <div class="concept-box"><h4>Blueshift</h4><p>Object moving TOWARD us → light waves compressed → shorter wavelength → shifted blue. Andromeda Galaxy is blueshifted — headed toward us! (Will merge ~4.5 billion years from now.)</p></div>
+      <div class="concept-box"><h4>Hubble's Law</h4><p>v = H₀d. Recession speed ∝ distance. Farther galaxies recede faster. H₀ ≈ 70 km/s/Mpc. Evidence the universe has been expanding since the Big Bang.</p></div>
+      <div class="concept-box"><h4>Absorption Spectra</h4><p>Stars emit continuous spectra. Atmospheric elements absorb specific λ → dark lines appear. Each element has unique pattern → identify star composition from 100,000 light-years away!</p></div>
+      <div class="concept-box"><h4>Star Temperature &amp; Color</h4><p>Hotter stars = higher frequency (bluer). Blue/white ≈ 30,000K. Yellow (Sun) ≈ 6,000K. Red ≈ 3,000K. Color is a temperature thermometer!</p></div>
+      <div class="concept-box"><h4>Cosmic Microwave Background</h4><p>EM radiation leftover from ~380,000 years after Big Bang. Fills the universe as microwaves. Oldest detectable light. Strong evidence for the Big Bang.</p></div>
+    </div>
+    <div class="formula-box">
+      <div class="formula-label">Hubble's Law</div>
+      <div class="formula-main">v = H₀ × d</div>
+      <div class="formula-vars">v = recession velocity (km/s) · H₀ ≈ 70 km/s/Mpc · d = distance in megaparsecs (Mpc)</div>
+    </div>
+  </div>
+
+  <!-- REDSHIFT INTERACTIVE -->
+  <div class="section">
+    <h2 class="section-title">🎮 Interactive: Redshift &amp; Absorption Spectra</h2>
+    <div class="demo-container">
+      <div class="demo-header">Watch Absorption Lines Shift with Galaxy Motion<span class="demo-tag">Interactive</span></div>
+      <div class="demo-body">
+        <canvas id="redshiftCanvas" width="580" height="280" style="background:#0d0d18;border-radius:8px;max-width:100%;"></canvas>
+        <div class="controls">
+          <div class="control-group">
+            <label>Galaxy Recession Speed</label>
+            <input type="range" id="galaxySpeed" min="0" max="0.7" step="0.01" value="0.25" oninput="drawRedshift()"/>
+            <span class="value-display" id="galaxySpeedVal">0.25c</span>
+          </div>
+          <div class="control-group">
+            <label>Star Type</label>
+            <select id="starType" onchange="drawRedshift()" style="background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:0.4rem;border-radius:6px;font-family:'Syne',sans-serif;font-size:0.85rem;">
+              <option value="hot">Hot Blue Star (30,000K)</option>
+              <option value="medium" selected>Sun-like Star (5,800K)</option>
+              <option value="cool">Cool Red Star (3,500K)</option>
+            </select>
+          </div>
+        </div>
+        <div id="redshiftResult" style="margin-top:1rem;background:var(--bg3);border-radius:8px;padding:1rem;font-family:'Space Mono',monospace;font-size:0.82rem;"></div>
+      </div>
+    </div>
+
+    <!-- Hubble graph -->
+    <div class="demo-container" style="margin-top:1.5rem;">
+      <div class="demo-header">Hubble's Law Graph — Distance vs. Recession Speed<span class="demo-tag">Graph</span></div>
+      <div class="demo-body">
+        <canvas id="hubbleCanvas" width="560" height="220" style="background:#0d0d18;border-radius:8px;max-width:100%;"></canvas>
+        <p style="font-size:0.82rem;color:var(--text-muted);margin-top:0.75rem;">The linear relationship is direct evidence the universe expands uniformly — like dots on an inflating balloon. The slope of the line IS Hubble's constant (H₀).</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRACTICE -->
+  <div class="section" id="quiz-section">
+    <h2 class="section-title">📝 Practice Questions — Engineering &amp; Space</h2>
+    <div class="quiz-box">
+      <div class="quiz-question">Q1: A car bumper is redesigned to crumple more during a collision. The car's change in momentum (Δp) stays the same. What happens to the average impact force?</div>
+      <div class="quiz-options">
+        <button class="quiz-option" data-correct="false">(A) Force increases because more deformation occurs</button>
+        <button class="quiz-option" data-correct="true">(B) Force decreases because collision time increases</button>
+        <button class="quiz-option" data-correct="false">(C) Force stays the same because Δp is unchanged</button>
+        <button class="quiz-option" data-correct="false">(D) Force depends on the car's mass only</button>
+      </div>
+      <div class="quiz-feedback">✅ J = FΔt = Δp. Fixed Δp, longer Δt (crumpling takes more time) → F must decrease. This is why crumple zones save lives — same impulse, lower peak force on passengers!</div>
+    </div>
+    <div class="quiz-box">
+      <div class="quiz-question">Q2: Light from a distant galaxy shows hydrogen absorption lines shifted toward longer wavelengths compared to a lab sample. This indicates the galaxy is:</div>
+      <div class="quiz-options">
+        <button class="quiz-option" data-correct="false">(A) Moving toward us (blueshift)</button>
+        <button class="quiz-option" data-correct="true">(B) Moving away from us (redshift)</button>
+        <button class="quiz-option" data-correct="false">(C) Hotter than our Sun</button>
+        <button class="quiz-option" data-correct="false">(D) Composed of heavier elements</button>
+      </div>
+      <div class="quiz-feedback">✅ Longer wavelength = redshift = galaxy moving away (Doppler effect for light). Almost all galaxies show redshift → evidence for an expanding universe!</div>
+    </div>
+    <div class="quiz-box">
+      <div class="quiz-question">Q3: Two helmet designs are tested. Design A stops the head in 5 ms with 12,000 N peak force. Design B stops it in 25 ms with 2,400 N peak force. Both deliver the same impulse. Which is safer?</div>
+      <div class="quiz-options">
+        <button class="quiz-option" data-correct="true">(A) Design B — same impulse but 5× lower peak force → less brain damage</button>
+        <button class="quiz-option" data-correct="false">(B) Design A — faster stopping minimizes force exposure time</button>
+        <button class="quiz-option" data-correct="false">(C) Both equally safe since impulse is the same</button>
+        <button class="quiz-option" data-correct="false">(D) Design A — lighter padding is better for athletes</button>
+      </div>
+      <div class="quiz-feedback">✅ Both deliver the same J = FΔt (5ms×12000 = 25ms×2400 = 60,000 N·s). But biological damage is caused by peak force, not total impulse. 2,400 N is 5× less dangerous than 12,000 N. Thicker padding → longer Δt → safer!</div>
+    </div>
+  </div>
+
+  <div class="page-nav">
+    <a href="modern.html">← Modern Physics</a>
+    <a href="formulas.html">All Formulas →</a>
+  </div>
+</div>
+<script src="nav.js"></script>
+<script>
+// ===== IMPULSE SIM =====
+function drawImpulseSim() {
+  const canvas = document.getElementById('impulseCanvas');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const thick = parseFloat(document.getElementById('paddingThick').value);
+  const speed = parseFloat(document.getElementById('impactSpeed').value);
+  const mass  = parseFloat(document.getElementById('impactMass').value);
+  document.getElementById('paddingThickVal').textContent = thick + ' cm';
+  document.getElementById('impactSpeedVal').textContent  = speed + ' m/s';
+  document.getElementById('impactMassVal').textContent   = mass  + ' kg';
+
+  const deltaP  = mass * speed;
+  const deltaT  = (thick / 100) / (speed / 2);
+  const F_pad   = deltaP / deltaT;
+  const F_bare  = deltaP / 0.002;
+  const dangerF = 85000;
+
+  ctx.clearRect(0,0,W,H);
+  const pad=35, gW=(W-3*pad)/2, gH=H-2*pad;
+
+  function drawGraph(x0, label, F, dt, color) {
+    ctx.strokeStyle='#2a2a3a'; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(x0,pad); ctx.lineTo(x0,pad+gH); ctx.lineTo(x0+gW,pad+gH); ctx.stroke();
+    const maxF=Math.max(F_bare*1.05, F_pad*1.05);
+    const barH=Math.min((F/maxF)*gH, gH-4);
+    const barW=Math.min((dt/Math.max(deltaT,0.002)/2.5)*gW, gW-8);
+    ctx.beginPath();
+    ctx.moveTo(x0, pad+gH); ctx.lineTo(x0, pad+gH-barH); ctx.lineTo(x0+barW, pad+gH); ctx.closePath();
+    ctx.fillStyle=color+'33'; ctx.fill();
+    ctx.strokeStyle=color; ctx.lineWidth=2; ctx.stroke();
+    ctx.fillStyle='#888899'; ctx.font='10px Space Mono,monospace'; ctx.textAlign='center';
+    ctx.fillText('time →', x0+gW/2, pad+gH+18);
+    ctx.save(); ctx.translate(x0-18,pad+gH/2); ctx.rotate(-Math.PI/2); ctx.fillText('Force',0,0); ctx.restore();
+    ctx.fillStyle=color; ctx.font='700 10px Syne,sans-serif'; ctx.fillText(label, x0+gW/2, pad-8);
+    ctx.fillStyle='#888899'; ctx.font='10px Space Mono,monospace';
+    ctx.fillText(Math.round(F).toLocaleString()+'N', x0+5, pad+gH-barH-5);
+    ctx.fillText((dt*1000).toFixed(1)+'ms', x0+barW/2+5, pad+gH+10);
+    if(maxF>dangerF){
+      const dy=pad+gH-(dangerF/maxF)*gH;
+      ctx.beginPath(); ctx.moveTo(x0,dy); ctx.lineTo(x0+gW,dy);
+      ctx.strokeStyle='#ff6b6b'; ctx.lineWidth=1; ctx.setLineDash([4,4]); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle='#ff6b6b'; ctx.font='9px Space Mono,monospace'; ctx.textAlign='right';
+      ctx.fillText('⚠️ injury limit', x0+gW-3, dy-3);
+    }
+  }
+  drawGraph(pad, 'NO padding (2ms)', F_bare, 0.002, '#ff6b6b');
+  drawGraph(pad*2+gW, thick+'cm padding ('+( deltaT*1000).toFixed(1)+'ms)', F_pad, deltaT, '#00f5d4');
+
+  const safe = F_pad < dangerF;
+  document.getElementById('impulseResult').innerHTML=
+    `Δp = ${mass}×${speed} = <span style="color:#a29bfe">${deltaP} N·s</span> (same both cases) &nbsp;|&nbsp; ` +
+    `No padding: <span style="color:#ff6b6b">${F_bare.toFixed(0)} N</span> &nbsp;|&nbsp; ` +
+    `With padding: <span style="color:#00f5d4">${F_pad.toFixed(0)} N</span> (<strong>${(F_bare/F_pad).toFixed(1)}× less!</strong>) &nbsp; ` +
+    (safe?'<span style="color:#00b894">✅ Below injury threshold</span>':'<span style="color:#ff6b6b">⚠️ Still dangerous — add more padding!</span>');
+}
+drawImpulseSim();
+
+// ===== WAVELENGTH TO COLOR =====
+function wlToColor(wl) {
+  let r,g,b;
+  if(wl>=380&&wl<440){r=-(wl-440)/(440-380);g=0;b=1;}
+  else if(wl<490){r=0;g=(wl-440)/(490-440);b=1;}
+  else if(wl<510){r=0;g=1;b=-(wl-510)/(510-490);}
+  else if(wl<580){r=(wl-510)/(580-510);g=1;b=0;}
+  else if(wl<645){r=1;g=-(wl-645)/(645-580);b=0;}
+  else if(wl<=780){r=1;g=0;b=0;}
+  else{r=0;g=0;b=0;}
+  const a=wl<420?0.3+(wl-380)/(420-380)*0.7:wl>700?0.3+(780-wl)/(780-700)*0.7:1;
+  return `rgba(${Math.round(r*255)},${Math.round(g*255)},${Math.round(b*255)},${a})`;
+}
+
+// ===== REDSHIFT =====
+function drawRedshift() {
+  const canvas = document.getElementById('redshiftCanvas');
+  const ctx = canvas.getContext('2d');
+  const W=canvas.width, H=canvas.height;
+  const spd = parseFloat(document.getElementById('galaxySpeed').value);
+  const type = document.getElementById('starType').value;
+  document.getElementById('galaxySpeedVal').textContent = spd.toFixed(2)+'c ('+Math.round(spd*100)+'% of light speed)';
+
+  const starProps = {
+    hot:   {T:30000, col:'#aaddff', lines:[397,447,486,656], labels:['He II','He I','Hβ','Hα']},
+    medium:{T:5800,  col:'#ffffcc', lines:[393,434,486,518,589,656], labels:['Ca II','Hγ','Hβ','Mg','Na','Hα']},
+    cool:  {T:3500,  col:'#ffaaaa', lines:[420,470,530,590,620], labels:['Ca','TiO','TiO','Na','TiO']},
+  };
+  const star = starProps[type];
+
+  ctx.clearRect(0,0,W,H);
+
+  const labY=50, obsY=160, sX=30, sW=W-60, sH=50;
+
+  function drawSpectrum(y, recession, label) {
+    ctx.fillStyle='#888899'; ctx.font='11px Space Mono,monospace'; ctx.textAlign='left';
+    ctx.fillText(label, sX, y-10);
+    for(let x=0;x<sW;x++){
+      const wl=380+(x/sW)*400;
+      ctx.fillStyle=wlToColor(wl); ctx.fillRect(sX+x,y,1,sH);
+    }
+    star.lines.forEach((wl,i)=>{
+      const shifted=wl*(1+recession);
+      const px=sX+(shifted-380)/400*sW;
+      if(px>sX&&px<sX+sW){
+        ctx.fillStyle='rgba(0,0,0,0.92)'; ctx.fillRect(px-1.5,y,3,sH);
+        ctx.fillStyle=recession>0.05?'#ff9999':'#aaaaaa';
+        ctx.font='9px Space Mono,monospace'; ctx.textAlign='center';
+        ctx.fillText(star.labels[i], px, y-3);
+        if(recession>0.02){
+          ctx.fillStyle='#ff666688'; ctx.font='8px Space Mono,monospace';
+          ctx.fillText(shifted.toFixed(0)+'nm', px, y+sH+12);
+        }
+      }
+    });
+    ctx.strokeStyle='#2a2a3a'; ctx.lineWidth=1; ctx.strokeRect(sX,y,sW,sH);
+  }
+
+  drawSpectrum(labY, 0, 'Lab reference (at rest):');
+  drawSpectrum(obsY, spd, 'Observed from galaxy (recession='+spd.toFixed(2)+'c):');
+
+  if(spd>0.04){
+    const shiftAmt=(spd*100).toFixed(0);
+    ctx.fillStyle='#ff6b6b'; ctx.font='700 11px Syne,sans-serif'; ctx.textAlign='center';
+    ctx.fillText('▶▶  lines shift toward red (longer λ) — redshift '+shiftAmt+'%', W/2, H-10);
+  } else {
+    ctx.fillStyle='#00b894'; ctx.font='11px Syne,sans-serif'; ctx.textAlign='center';
+    ctx.fillText('Lines aligned — galaxy at rest relative to us', W/2, H-10);
+  }
+
+  document.getElementById('redshiftResult').innerHTML=
+    `Star: ${star.T.toLocaleString()}K &nbsp;|&nbsp; Recession: <span style="color:#ffd166">${(spd*100).toFixed(0)}% c = ${(spd*3e5).toFixed(0)} km/s</span><br>`+
+    `Hα line: 656nm → <span style="color:#ff6b6b">${(656*(1+spd)).toFixed(0)}nm</span> (+${(spd*100).toFixed(0)}% shift) &nbsp;|&nbsp; `+
+    (spd>0?'<span style="color:#ff6b6b">Galaxy moving away — universe is expanding</span>':'<span style="color:#00b894">No recession</span>');
+}
+drawRedshift();
+
+// ===== HUBBLE GRAPH =====
+(function(){
+  const c=document.getElementById('hubbleCanvas');
+  if(!c)return;
+  const ctx=c.getContext('2d');
+  const W=c.width,H=c.height,pad=50;
+  const H0=70, maxD=2000;
+  ctx.clearRect(0,0,W,H);
+  ctx.strokeStyle='#2a2a3a'; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(pad,pad); ctx.lineTo(pad,H-pad); ctx.lineTo(W-pad,H-pad); ctx.stroke();
+  // Hubble line
+  ctx.beginPath(); ctx.moveTo(pad,H-pad);
+  ctx.lineTo(W-pad, pad+(1-(H0*maxD/(H0*maxD)))*(H-2*pad));
+  ctx.strokeStyle='#00f5d4'; ctx.lineWidth=2.5; ctx.stroke();
+  // Scatter data
+  const pts=[{d:150,v:10500},{d:350,v:24500},{d:600,v:42000},{d:900,v:63000},{d:1300,v:91000},{d:1700,v:119000},{d:250,v:17500},{d:750,v:52500},{d:1100,v:77000}];
+  pts.forEach(p=>{
+    const x=pad+(p.d/maxD)*(W-2*pad)+(Math.random()-0.5)*10;
+    const y=H-pad-(p.v/(H0*maxD))*(H-2*pad)+(Math.random()-0.5)*8;
+    ctx.beginPath(); ctx.arc(x,y,4,0,Math.PI*2);
+    ctx.fillStyle='#ffd16699'; ctx.fill();
+    ctx.strokeStyle='#ffd166'; ctx.lineWidth=1; ctx.stroke();
+  });
+  // Axis labels
+  ctx.fillStyle='#555566'; ctx.font='10px Space Mono,monospace'; ctx.textAlign='center';
+  ctx.fillText('Distance (Mpc)', W/2, H-6);
+  ctx.save(); ctx.translate(13,H/2); ctx.rotate(-Math.PI/2); ctx.fillText('Recession Speed (km/s)',0,0); ctx.restore();
+  ctx.fillStyle='#00f5d4'; ctx.font='700 11px Syne,sans-serif'; ctx.textAlign='left';
+  ctx.fillText('v = H₀ × d   (H₀ ≈ 70 km/s/Mpc)', pad+8, pad+18);
+  ctx.fillStyle='#ffd166'; ctx.font='10px Space Mono,monospace'; ctx.textAlign='left';
+  ctx.fillText('● observed galaxies', pad+8, pad+32);
+  // Tick marks
+  [500,1000,1500,2000].forEach(d=>{
+    const x=pad+(d/maxD)*(W-2*pad);
+    ctx.beginPath(); ctx.moveTo(x,H-pad); ctx.lineTo(x,H-pad+5); ctx.strokeStyle='#555566'; ctx.lineWidth=1; ctx.stroke();
+    ctx.fillStyle='#555566'; ctx.textAlign='center'; ctx.font='9px Space Mono,monospace';
+    ctx.fillText(d,x,H-pad+14);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Forces & Interactions — Physics Regents 2026</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">⚛ PHYSICS REGENTS 2026</a>
+  <ul class="nav-links">
+    <li><a href="forces.html">Forces</a></li>
+    <li><a href="energy.html">Energy</a></li>
+    <li><a href="waves.html">Waves</a></li>
+    <li><a href="modern.html">Modern</a></li>
+    <li><a href="engineering.html">Engineering</a></li>
+    <li><a href="formulas.html">Formulas</a></li>
+    <li><a href="practice.html">Practice</a></li>
+  </ul>
+</nav>
+
+<div class="page-wrapper">
+  <div class="page-header">
+    <span class="tag">20–32% of Exam · Claim #1</span>
+    <h1>⚡ Forces &amp; Interactions</h1>
+    <p>Newton's Laws, free-body diagrams, momentum, impulse, gravity, and the relationship between electricity and magnetism. The foundation of everything.</p>
+  </div>
+
+  <!-- ===== NEWTON'S LAWS ===== -->
+  <div class="section">
+    <h2 class="section-title">Newton's Three Laws of Motion</h2>
+
+    <div class="tabs">
+      <div class="tab-btn active" data-tab="dummy">🧠 Dummy Version</div>
+      <div class="tab-btn" data-tab="formal">📐 Formal Version</div>
+      <div class="tab-btn" data-tab="math">🔢 The Math</div>
+    </div>
+
+    <div class="tab-content active" data-tab="dummy">
+      <div class="dummy-box">
+        <div class="dummy-label">🧠 Explain it like I'm 5</div>
+        <p><strong style="color:var(--accent);">Law 1 (Inertia):</strong> Things are lazy. If something is sitting still, it wants to STAY still. If it's moving, it wants to KEEP moving in the same direction forever — unless something pushes or pulls it. That's why you slide forward when a car brakes suddenly. Your body wanted to keep going!</p>
+      </div>
+      <div class="dummy-box">
+        <div class="dummy-label">🧠 Explain it like I'm 5</div>
+        <p><strong style="color:var(--accent);">Law 2 (F=ma):</strong> The harder you push something, the faster it accelerates. BUT the heavier it is, the harder it is to accelerate. Push a shopping cart empty = fast. Push it full of bricks = slow. Double the force = double the acceleration. Double the mass = half the acceleration.</p>
+      </div>
+      <div class="dummy-box">
+        <div class="dummy-label">🧠 Explain it like I'm 5</div>
+        <p><strong style="color:var(--accent);">Law 3 (Action-Reaction):</strong> Every push has an equal pushback. You push the floor, the floor pushes you up. That's how rockets work — they push gas DOWN and the gas pushes the rocket UP. The forces are always equal, always opposite, and always on DIFFERENT objects.</p>
+      </div>
+    </div>
+
+    <div class="tab-content" data-tab="formal">
+      <div class="formal-box">
+        <div class="formal-label">📐 Newton's First Law — Law of Inertia</div>
+        <p>An object at rest remains at rest, and an object in motion remains in motion at constant velocity, unless acted upon by a net external force. Inertia is the property of matter that resists changes in its state of motion, directly proportional to mass.</p>
+      </div>
+      <div class="formal-box">
+        <div class="formal-label">📐 Newton's Second Law — Net Force</div>
+        <p>The net force acting on an object equals the product of its mass and acceleration: <strong>F_net = ma</strong>. Acceleration occurs in the direction of the net force. When multiple forces act on an object, they must be added as vectors. A net force of zero means the object is in equilibrium (acceleration = 0).</p>
+      </div>
+      <div class="formal-box">
+        <div class="formal-label">📐 Newton's Third Law — Action-Reaction Pairs</div>
+        <p>For every action force, there is an equal and opposite reaction force. These forces act on <em>different</em> objects simultaneously, have equal magnitude, and opposite direction. They never cancel each other because cancellation requires forces on the <em>same</em> object.</p>
+      </div>
+    </div>
+
+    <div class="tab-content" data-tab="math">
+      <div class="formula-box">
+        <div class="formula-label">Newton's Second Law</div>
+        <div class="formula-main">F<sub>net</sub> = ma</div>
+        <div class="formula-vars">F = net force (N) · m = mass (kg) · a = acceleration (m/s²)</div>
+      </div>
+      <div class="formula-box">
+        <div class="formula-label">Weight (Gravitational Force)</div>
+        <div class="formula-main">F<sub>g</sub> = mg</div>
+        <div class="formula-vars">F<sub>g</sub> = weight (N) · m = mass (kg) · g = 9.8 m/s² (near Earth's surface)</div>
+      </div>
+      <div class="formula-box">
+        <div class="formula-label">Friction Force</div>
+        <div class="formula-main">F<sub>f</sub> = μF<sub>N</sub></div>
+        <div class="formula-vars">μ = coefficient of friction · F<sub>N</sub> = normal force (N)</div>
+      </div>
+      <div class="callout exam">On the cluster exam, you'll often need to sum all forces on a free-body diagram before applying F = ma. Always check: is the object accelerating? If not, F_net = 0!</div>
+    </div>
+  </div>
+
+  <!-- ===== FREE BODY DIAGRAM INTERACTIVE ===== -->
+  <div class="section">
+    <h2 class="section-title">🎮 Interactive: Free Body Diagram Builder</h2>
+    <div class="demo-container">
+      <div class="demo-header">
+        Free Body Diagram Simulator
+        <span class="demo-tag">Interactive</span>
+      </div>
+      <div class="demo-body">
+        <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:1rem;">Adjust the forces below and see the resulting net force and acceleration!</p>
+        <canvas id="fbdCanvas" width="600" height="300" style="background:#0d0d18;border-radius:8px;max-width:100%;"></canvas>
+        <div class="controls">
+          <div class="control-group">
+            <label>Applied Force (right) N</label>
+            <input type="range" id="forceRight" min="0" max="100" value="50"/>
+            <span class="value-display" id="forceRightVal">50 N →</span>
+          </div>
+          <div class="control-group">
+            <label>Friction Force (left) N</label>
+            <input type="range" id="forceFriction" min="0" max="80" value="20"/>
+            <span class="value-display" id="forceFrictionVal">← 20 N</span>
+          </div>
+          <div class="control-group">
+            <label>Mass (kg)</label>
+            <input type="range" id="massFBD" min="1" max="50" value="10"/>
+            <span class="value-display" id="massFBDVal">10 kg</span>
+          </div>
+        </div>
+        <div id="fbdResult" style="margin-top:1rem;background:var(--bg3);border-radius:8px;padding:1rem;font-family:'Space Mono',monospace;font-size:0.85rem;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== KINEMATICS ===== -->
+  <div class="section">
+    <h2 class="section-title">Kinematics — Motion in Numbers</h2>
+
+    <div class="concept-grid">
+      <div class="concept-box">
+        <h4>Displacement vs Distance</h4>
+        <p>Distance = total path length (always positive, scalar). Displacement = straight-line change in position with direction (vector). If you walk 3m right then 3m left: distance = 6m, displacement = 0.</p>
+      </div>
+      <div class="concept-box">
+        <h4>Speed vs Velocity</h4>
+        <p>Speed = distance/time (scalar, no direction). Velocity = displacement/time (vector, has direction). On a position-time graph, velocity = slope of the line.</p>
+      </div>
+      <div class="concept-box">
+        <h4>Acceleration</h4>
+        <p>Rate of change of velocity. On a velocity-time graph, acceleration = slope. Negative acceleration = slowing down (if moving forward) or speeding up (if moving backward). Units: m/s².</p>
+      </div>
+    </div>
+
+    <div class="formula-box" style="margin-top:1.25rem;">
+      <div class="formula-label">The Big 4 Kinematics Equations</div>
+      <div class="formula-main" style="line-height:2;">
+        v = v₀ + at<br/>
+        d = v₀t + ½at²<br/>
+        v² = v₀² + 2ad<br/>
+        d = (v + v₀)/2 · t
+      </div>
+      <div class="formula-vars">v = final velocity · v₀ = initial velocity · a = acceleration · d = displacement · t = time</div>
+    </div>
+
+    <div class="tip"><span class="tip-icon">💡</span><div>The trick to kinematics: list what you know (v₀, v, a, d, t), find what's missing, then pick the formula that uses what you have to find what you need. You only need 3 knowns to find the 4th!</div></div>
+  </div>
+
+  <!-- ===== PROJECTILE MOTION SIMULATOR ===== -->
+  <div class="section">
+    <h2 class="section-title">🎮 Interactive: Projectile Motion Simulator</h2>
+    <div class="demo-container">
+      <div class="demo-header">Projectile Motion — Horizontal + Vertical Independence
+        <span class="demo-tag">Interactive</span>
+      </div>
+      <div class="demo-body">
+        <div class="dummy-box" style="margin-bottom:1rem;">
+          <div class="dummy-label">🧠 The key idea</div>
+          <p>Horizontal motion and vertical motion are <strong>completely independent</strong>. Horizontal velocity stays constant (no air resistance). Vertical velocity changes due to gravity (9.8 m/s² downward). Time is the same for both.</p>
+        </div>
+        <canvas id="projCanvas" width="600" height="280" style="background:#0d0d18;border-radius:8px;max-width:100%;"></canvas>
+        <div class="controls">
+          <div class="control-group">
+            <label>Initial Speed (m/s)</label>
+            <input type="range" id="projSpeed" min="5" max="30" value="15"/>
+            <span class="value-display" id="projSpeedVal">15 m/s</span>
+          </div>
+          <div class="control-group">
+            <label>Launch Angle (°)</label>
+            <input type="range" id="projAngle" min="10" max="80" value="45"/>
+            <span class="value-display" id="projAngleVal">45°</span>
+          </div>
+          <div class="control-group" style="justify-content:flex-end;align-items:flex-start;padding-top:1.5rem;">
+            <button class="btn" onclick="launchProjectile()">🚀 Launch!</button>
+          </div>
+        </div>
+        <div id="projResult" style="margin-top:1rem;background:var(--bg3);border-radius:8px;padding:1rem;font-family:'Space Mono',monospace;font-size:0.82rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0.5rem;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MOMENTUM ===== -->
+  <div class="section">
+    <h2 class="section-title">Momentum &amp; Impulse</h2>
+
+    <div class="tabs">
+      <div class="tab-btn active" data-tab="m-dummy">🧠 Simple</div>
+      <div class="tab-btn" data-tab="m-formal">📐 Formal</div>
+      <div class="tab-btn" data-tab="m-math">🔢 Math</div>
+    </div>
+    <div class="tab-content active" data-tab="m-dummy">
+      <div class="dummy-box">
+        <div class="dummy-label">🧠 Momentum = "How hard is it to stop?"</div>
+        <p>A big truck going slow has a lot of momentum. A small bullet going super fast also has a lot of momentum. It's mass × velocity. <br><br><strong>Impulse</strong> = a force applied over a short time. When you catch a ball, you apply impulse to stop it. Extend the time (like softening your hands) and you need LESS force. That's why airbags save lives — they stretch out the stopping time!</p>
+      </div>
+      <div class="dummy-box">
+        <div class="dummy-label">🧠 Conservation of Momentum</div>
+        <p>In any collision where nothing outside is pushing, the total momentum before = total momentum after. Always. It never changes. This is WHY recoil happens — you shoot a gun forward, you go backward to keep the total = same.</p>
+      </div>
+    </div>
+    <div class="tab-content" data-tab="m-formal">
+      <div class="formal-box">
+        <div class="formal-label">📐 Momentum</div>
+        <p>Linear momentum is a vector quantity defined as the product of mass and velocity. It is conserved in a closed system (no external net force). Newton's Second Law can be written as F_net = Δp/Δt — the net force equals the rate of change of momentum.</p>
+      </div>
+      <div class="formal-box">
+        <div class="formal-label">📐 Impulse-Momentum Theorem</div>
+        <p>The impulse (product of force and time) applied to an object equals its change in momentum: J = FΔt = Δp = mΔv. This is the reason for safety devices like airbags and padded helmets — extending collision time reduces peak force while delivering the same impulse.</p>
+      </div>
+    </div>
+    <div class="tab-content" data-tab="m-math">
+      <div class="formula-box">
+        <div class="formula-label">Momentum</div>
+        <div class="formula-main">p = mv</div>
+        <div class="formula-vars">p = momentum (kg·m/s) · m = mass (kg) · v = velocity (m/s)</div>
+      </div>
+      <div class="formula-box">
+        <div class="formula-label">Impulse = Change in Momentum</div>
+        <div class="formula-main">J = FΔt = Δp = mΔv</div>
+        <div class="formula-vars">J = impulse (N·s) · F = force (N) · Δt = time interval (s)</div>
+      </div>
+      <div class="formula-box">
+        <div class="formula-label">Conservation of Momentum (Collision)</div>
+        <div class="formula-main">m₁v₁ + m₂v₂ = m₁v₁' + m₂v₂'</div>
+        <div class="formula-vars">Before = After. Works for all types of collisions!</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== COLLISION SIMULATOR ===== -->
+  <div class="section">
+    <h2 class="section-title">🎮 Interactive: Collision Simulator</h2>
+    <div class="demo-container">
+      <div class="demo-header">Momentum Conservation — Watch it happen live!
+        <span class="demo-tag">Interactive</span>
+      </div>
+      <div class="demo-body">
+        <canvas id="collisionCanvas" width="600" height="180" style="background:#0d0d18;border-radius:8px;max-width:100%;"></canvas>
+        <div class="controls">
+          <div class="control-group">
+            <label>Ball 1 Mass (kg)</label>
+            <input type="range" id="m1" min="1" max="10" value="3"/>
+            <span class="value-display" id="m1Val">3 kg</span>
+          </div>
+          <div class="control-group">
+            <label>Ball 1 Speed (m/s)</label>
+            <input type="range" id="v1" min="1" max="10" value="5"/>
+            <span class="value-display" id="v1Val">5 m/s</span>
+          </div>
+          <div class="control-group">
+            <label>Ball 2 Mass (kg)</label>
+            <input type="range" id="m2" min="1" max="10" value="5"/>
+            <span class="value-display" id="m2Val">5 kg</span>
+          </div>
+          <div class="control-group">
+            <label>Collision Type</label>
+            <select id="collisionType" style="background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:0.4rem 0.75rem;border-radius:6px;font-family:'Syne',sans-serif;font-size:0.85rem;cursor:pointer;">
+              <option value="elastic">Elastic (bounce)</option>
+              <option value="inelastic">Perfectly Inelastic (stick)</option>
+            </select>
+          </div>
+          <div class="control-group" style="justify-content:flex-end;align-items:flex-start;padding-top:1.5rem;">
+            <button class="btn" onclick="startCollision()">💥 Collide!</button>
+          </div>
+        </div>
+        <div id="collisionResult" style="margin-top:1rem;background:var(--bg3);border-radius:8px;padding:1rem;font-family:'Space Mono',monospace;font-size:0.82rem;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== GRAVITY ===== -->
+  <div class="section">
+    <h2 class="section-title">Universal Gravitation</h2>
+    <div class="dummy-box">
+      <div class="dummy-label">🧠 Gravity between any two objects</div>
+      <p>Literally EVERYTHING with mass pulls on everything else with mass. The Earth pulls you, but you also pull the Earth (just with the same force — the Earth barely moves because it's so massive). The farther apart two objects are, the weaker the pull. Double the distance = ¼ the force (inverse square law).</p>
+    </div>
+    <div class="formula-box">
+      <div class="formula-label">Newton's Law of Universal Gravitation</div>
+      <div class="formula-main">F<sub>g</sub> = Gm₁m₂ / r²</div>
+      <div class="formula-vars">G = 6.67×10⁻¹¹ N·m²/kg² · m₁,m₂ = masses · r = distance between centers</div>
+    </div>
+    <div class="callout exam">If r doubles → F becomes ¼. If r triples → F becomes 1/9. This inverse-square relationship is a common exam pattern!</div>
+
+    <!-- Gravity visualizer -->
+    <div class="demo-container" style="margin-top:1.5rem;">
+      <div class="demo-header">Inverse Square Law — Gravity Strength vs. Distance
+        <span class="demo-tag">Graph</span>
+      </div>
+      <div class="demo-body">
+        <canvas id="gravCanvas" width="560" height="220" style="background:#0d0d18;border-radius:8px;max-width:100%;"></canvas>
+        <p style="font-size:0.8rem;color:var(--text-muted);margin-top:0.5rem;">The curve shows how gravitational force drops as distance increases. Notice how steeply it falls off at first — that's the r² in the denominator.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ELECTRICITY & MAGNETISM ===== -->
+  <div class="section">
+    <h2 class="section-title">Electricity &amp; Magnetism — Their Relationship</h2>
+    <div class="concept-grid">
+      <div class="concept-box">
+        <h4>Electric Force (Coulomb's Law)</h4>
+        <p>Like charges repel, opposite charges attract. The force follows the same inverse-square relationship as gravity: F = kq₁q₂/r². Where k = 8.99×10⁹ N·m²/C².</p>
+      </div>
+      <div class="concept-box">
+        <h4>Magnetic Force from Current</h4>
+        <p>A moving electric charge (current) creates a magnetic field. Use the right-hand rule: point thumb in the direction of current, fingers curl in the direction of the magnetic field. This is how electromagnets work!</p>
+      </div>
+      <div class="concept-box">
+        <h4>The Big Connection</h4>
+        <p>Electricity and magnetism are two sides of the same coin. Moving charges create magnetic fields. Changing magnetic fields create electric fields (generators!). This is called electromagnetism.</p>
+      </div>
+    </div>
+
+    <!-- Right hand rule diagram -->
+    <div class="demo-container" style="margin-top:1.5rem;">
+      <div class="demo-header">Right-Hand Rule — Current Creates a Magnetic Field
+        <span class="demo-tag">Diagram</span>
+      </div>
+      <div class="demo-body">
+        <svg viewBox="0 0 560 200" xmlns="http://www.w3.org/2000/svg" style="background:#0d0d18;border-radius:8px;width:100%;max-width:560px;">
+          <!-- Wire -->
+          <rect x="80" y="95" width="400" height="10" rx="5" fill="#00f5d4"/>
+          <text x="490" y="106" fill="#00f5d4" font-size="11" font-family="monospace">I →</text>
+          <!-- Circular field lines -->
+          <ellipse cx="200" cy="100" rx="40" ry="18" fill="none" stroke="#a29bfe" stroke-width="1.5" stroke-dasharray="4 2"/>
+          <ellipse cx="280" cy="100" rx="55" ry="26" fill="none" stroke="#a29bfe" stroke-width="1" stroke-dasharray="4 2" opacity="0.6"/>
+          <ellipse cx="360" cy="100" rx="40" ry="18" fill="none" stroke="#a29bfe" stroke-width="1.5" stroke-dasharray="4 2"/>
+          <!-- Arrows on circles -->
+          <text x="235" y="78" fill="#a29bfe" font-size="12">↖</text>
+          <text x="158" y="118" fill="#a29bfe" font-size="12">↘</text>
+          <!-- Labels -->
+          <text x="185" y="145" fill="#a29bfe" font-size="10" font-family="monospace">B field (circles)</text>
+          <text x="240" y="30" fill="#ffd166" font-size="11" font-family="monospace">Point thumb → in direction of I</text>
+          <text x="240" y="48" fill="#ffd166" font-size="11" font-family="monospace">Fingers curl = direction of B field</text>
+          <!-- Thumb -->
+          <text x="120" y="75" fill="#ff6b6b" font-size="20">👍</text>
+          <text x="107" y="60" fill="#ff6b6b" font-size="9" font-family="monospace">Thumb = I</text>
+        </svg>
+        <p style="font-size:0.82rem;color:var(--text-muted);margin-top:0.75rem;">The right-hand rule: point your right thumb in the direction of conventional current (+ to −). Your fingers curl in the direction of the magnetic field circles around the wire.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRACTICE QUESTIONS -->
+  <div class="section" id="quiz-section">
+    <h2 class="section-title">📝 Practice Questions — Forces</h2>
+
+    <div class="quiz-box">
+      <div class="quiz-question">Q1: A 5 kg box is pushed with 30 N to the right. Friction provides 10 N to the left. What is the acceleration of the box?</div>
+      <div class="quiz-options">
+        <button class="quiz-option" data-correct="false">(A) 6 m/s²</button>
+        <button class="quiz-option" data-correct="true">(B) 4 m/s²</button>
+        <button class="quiz-option" data-correct="false">(C) 2 m/s²</button>
+        <button class="quiz-option" data-correct="false">(D) 8 m/s²</button>
+      </div>
+      <div class="quiz-feedback">✅ Correct! Net force = 30 − 10 = 20 N. Then a = F/m = 20/5 = 4 m/s². Always find net force first, then use F=ma!</div>
+    </div>
+
+    <div class="quiz-box">
+      <div class="quiz-question">Q2: A 60 kg bungee jumper falls from a 233 m platform. What is the approximate change in gravitational PE of the Earth-jumper system when they ride the elevator to the top?</div>
+      <div class="quiz-options">
+        <button class="quiz-option" data-correct="false">(A) 590 J</button>
+        <button class="quiz-option" data-correct="false">(B) 1,400 J</button>
+        <button class="quiz-option" data-correct="false">(C) 14,000 J</button>
+        <button class="quiz-option" data-correct="true">(D) 140,000 J</button>
+      </div>
+      <div class="quiz-feedback">✅ This is the actual NYSED 2025 sample question! ΔPE = mgΔh = 60 × 9.8 × 233 ≈ 137,000 J ≈ 140,000 J. Always use g = 9.8 m/s²!</div>
+    </div>
+
+    <div class="quiz-box">
+      <div class="quiz-question">Q3: A 2 kg ball moving at 6 m/s collides with a 4 kg ball at rest and they stick together. What is their combined velocity after the collision?</div>
+      <div class="quiz-options">
+        <button class="quiz-option" data-correct="false">(A) 4 m/s</button>
+        <button class="quiz-option" data-correct="true">(B) 2 m/s</button>
+        <button class="quiz-option" data-correct="false">(C) 6 m/s</button>
+        <button class="quiz-option" data-correct="false">(D) 3 m/s</button>
+      </div>
+      <div class="quiz-feedback">✅ Conservation of momentum! p_before = 2×6 + 4×0 = 12 kg·m/s. p_after = (2+4)×v. So v = 12/6 = 2 m/s. Perfectly inelastic collision!</div>
+    </div>
+  </div>
+
+  <div class="page-nav">
+    <a href="index.html">← Home</a>
+    <a href="energy.html">Energy →</a>
+  </div>
+</div>
+
+<script src="nav.js"></script>
+<script>
+// ===== FREE BODY DIAGRAM =====
+const fbdCanvas = document.getElementById('fbdCanvas');
+const fbdCtx = fbdCanvas.getContext('2d');
+const W = fbdCanvas.width, H = fbdCanvas.height;
+
+function drawFBD() {
+  const fr = parseFloat(document.getElementById('forceRight').value);
+  const ff = parseFloat(document.getElementById('forceFriction').value);
+  const m = parseFloat(document.getElementById('massFBD').value);
+  document.getElementById('forceRightVal').textContent = fr + ' N →';
+  document.getElementById('forceFrictionVal').textContent = '← ' + ff + ' N';
+  document.getElementById('massFBDVal').textContent = m + ' kg';
+
+  fbdCtx.clearRect(0, 0, W, H);
+
+  // Ground
+  fbdCtx.strokeStyle = '#2a2a3a';
+  fbdCtx.lineWidth = 2;
+  fbdCtx.beginPath(); fbdCtx.moveTo(0, H-60); fbdCtx.lineTo(W, H-60); fbdCtx.stroke();
+
+  // Box
+  const bx = W/2 - 35, by = H-60-70;
+  fbdCtx.fillStyle = '#1a1a2e';
+  fbdCtx.strokeStyle = '#00f5d4';
+  fbdCtx.lineWidth = 2;
+  fbdCtx.fillRect(bx, by, 70, 70);
+  fbdCtx.strokeRect(bx, by, 70, 70);
+  fbdCtx.fillStyle = '#ffd166';
+  fbdCtx.font = '700 14px Syne, sans-serif';
+  fbdCtx.textAlign = 'center';
+  fbdCtx.fillText(m + 'kg', W/2, by+42);
+
+  const cx = W/2, cy = by+35;
+  const scale = 1.5;
+
+  // Draw arrow helper
+  function arrow(x1, y1, x2, y2, color, label) {
+    const dx = x2-x1, dy = y2-y1;
+    const len = Math.sqrt(dx*dx+dy*dy);
+    if (len < 2) return;
+    fbdCtx.beginPath();
+    fbdCtx.moveTo(x1, y1);
+    fbdCtx.lineTo(x2, y2);
+    fbdCtx.strokeStyle = color;
+    fbdCtx.lineWidth = 3;
+    fbdCtx.stroke();
+    const angle = Math.atan2(dy, dx);
+    fbdCtx.beginPath();
+    fbdCtx.moveTo(x2, y2);
+    fbdCtx.lineTo(x2 - 10*Math.cos(angle-0.4), y2 - 10*Math.sin(angle-0.4));
+    fbdCtx.lineTo(x2 - 10*Math.cos(angle+0.4), y2 - 10*Math.sin(angle+0.4));
+    fbdCtx.closePath();
+    fbdCtx.fillStyle = color;
+    fbdCtx.fill();
+    fbdCtx.fillStyle = color;
+    fbdCtx.font = '700 11px Space Mono, monospace';
+    fbdCtx.textAlign = 'center';
+    fbdCtx.fillText(label, x2 + (dx > 0 ? 30 : -30), y2 + (dy < 0 ? -8 : 16));
+  }
+
+  // Applied force (right)
+  arrow(cx+35, cy, cx+35+fr*scale, cy, '#00f5d4', fr+'N →');
+  // Friction (left)
+  arrow(cx-35, cy, cx-35-ff*scale, cy, '#ff6b6b', '←'+ff+'N');
+  // Weight (down)
+  const w = m*9.8;
+  arrow(cx, by+70, cx, by+70+Math.min(w*0.4, 60), '#ffd166', 'Fg='+w.toFixed(0)+'N');
+  // Normal (up)
+  arrow(cx, by, cx, by-Math.min(w*0.4, 60), '#a29bfe', 'FN='+w.toFixed(0)+'N');
+
+  const fnet = fr - ff;
+  const acc = (fnet / m).toFixed(2);
+  document.getElementById('fbdResult').innerHTML =
+    `<span style="color:#a29bfe">F_net</span> = ${fr} − ${ff} = <span style="color:#00f5d4">${fnet.toFixed(1)} N</span> &nbsp;|&nbsp; ` +
+    `<span style="color:#a29bfe">a</span> = F/m = ${fnet}/${m} = <span style="color:#ffd166">${acc} m/s²</span> ` +
+    `${parseFloat(acc) === 0 ? '<span style="color:#00b894">(Equilibrium — no acceleration!)</span>' : ''}`;
+}
+
+['forceRight','forceFriction','massFBD'].forEach(id => document.getElementById(id).addEventListener('input', drawFBD));
+drawFBD();
+
+// ===== PROJECTILE MOTION =====
+const projCtx = document.getElementById('projCanvas').getContext('2d');
+const PW = document.getElementById('projCanvas').width;
+const PH = document.getElementById('projCanvas').height;
+let projAnimId;
+
+function launchProjectile() {
+  cancelAnimationFrame(projAnimId);
+  const speed = parseFloat(document.getElementById('projSpeed').value);
+  const angle = parseFloat(document.getElementById('projAngle').value) * Math.PI / 180;
+  const g = 9.8;
+  const vx = speed * Math.cos(angle);
+  const vy = speed * Math.sin(angle);
+  const totalTime = 2 * vy / g;
+  const maxX = vx * totalTime;
+  const maxY = vy * vy / (2 * g);
+
+  document.getElementById('projResult').innerHTML =
+    `🕐 <span style="color:#00f5d4">Time of flight:</span> ${totalTime.toFixed(2)}s &nbsp;|&nbsp; ` +
+    `📏 <span style="color:#ffd166">Range:</span> ${maxX.toFixed(1)}m &nbsp;|&nbsp; ` +
+    `📐 <span style="color:#a29bfe">Max height:</span> ${maxY.toFixed(1)}m &nbsp;|&nbsp; ` +
+    `↔️ <span style="color:#ff6b6b">vx:</span> ${vx.toFixed(1)}m/s &nbsp;|&nbsp; ` +
+    `↕️ <span style="color:#ff6b6b">vy₀:</span> ${vy.toFixed(1)}m/s`;
+
+  const scaleX = (PW - 80) / maxX;
+  const scaleY = (PH - 60) / (maxY * 2.2);
+  const originX = 40, originY = PH - 40;
+  let t = 0;
+  const dt = 0.02;
+  const trail = [];
+
+  function animate() {
+    projCtx.clearRect(0, 0, PW, PH);
+    // Ground
+    projCtx.strokeStyle = '#2a2a3a';
+    projCtx.lineWidth = 1;
+    projCtx.beginPath(); projCtx.moveTo(0, originY); projCtx.lineTo(PW, originY); projCtx.stroke();
+    // Axes
+    projCtx.strokeStyle = '#1a1a28';
+    projCtx.lineWidth = 1;
+    projCtx.beginPath(); projCtx.moveTo(originX, 0); projCtx.lineTo(originX, PH); projCtx.stroke();
+
+    // Trail
+    if (trail.length > 1) {
+      projCtx.beginPath();
+      projCtx.moveTo(trail[0].x, trail[0].y);
+      for (let i = 1; i < trail.length; i++) {
+        projCtx.lineTo(trail[i].x, trail[i].y);
+      }
+      projCtx.strokeStyle = 'rgba(0,245,212,0.3)';
+      projCtx.lineWidth = 2;
+      projCtx.stroke();
+    }
+
+    const x = vx * t;
+    const y = vy * t - 0.5 * g * t * t;
+    const cx2 = originX + x * scaleX;
+    const cy2 = originY - y * scaleY;
+
+    trail.push({x: cx2, y: cy2});
+
+    // Ball
+    projCtx.beginPath();
+    projCtx.arc(cx2, cy2, 8, 0, Math.PI * 2);
+    projCtx.fillStyle = '#ff6b6b';
+    projCtx.shadowColor = '#ff6b6b';
+    projCtx.shadowBlur = 12;
+    projCtx.fill();
+    projCtx.shadowBlur = 0;
+
+    // Velocity components
+    const vxNow = vx * scaleX * 0.3;
+    const vyNow = -(vy - g * t) * scaleY * 0.3;
+    if (Math.abs(vxNow) > 2) {
+      projCtx.beginPath(); projCtx.moveTo(cx2, cy2); projCtx.lineTo(cx2+vxNow, cy2);
+      projCtx.strokeStyle = '#00f5d4'; projCtx.lineWidth = 2; projCtx.stroke();
+    }
+    if (Math.abs(vyNow) > 2) {
+      projCtx.beginPath(); projCtx.moveTo(cx2, cy2); projCtx.lineTo(cx2, cy2+vyNow);
+      projCtx.strokeStyle = '#ffd166'; projCtx.lineWidth = 2; projCtx.stroke();
+    }
+
+    // Labels
+    projCtx.fillStyle = '#888899'; projCtx.font = '11px Space Mono, monospace';
+    projCtx.fillText('vₓ (constant)', 10, 20);
+    projCtx.fillStyle = '#00f5d4'; projCtx.fillRect(5, 10, 8, 8);
+    projCtx.fillStyle = '#ffd166'; projCtx.fillRect(5, 28, 8, 8);
+    projCtx.fillStyle = '#888899'; projCtx.fillText('vᵧ (changes)', 25, 38);
+
+    t += dt;
+    if (t <= totalTime) {
+      projAnimId = requestAnimationFrame(animate);
+    }
+  }
+  animate();
+}
+
+document.getElementById('projSpeed').addEventListener('input', e => {
+  document.getElementById('projSpeedVal').textContent = e.target.value + ' m/s';
+});
+document.getElementById('projAngle').addEventListener('input', e => {
+  document.getElementById('projAngleVal').textContent = e.target.value + '°';
+});
+// Draw initial state
+projCtx.fillStyle = '#888899';
+projCtx.font = '14px Syne, sans-serif';
+projCtx.textAlign = 'center';
+projCtx.fillText('Set speed and angle, then click Launch!', PW/2, PH/2);
+
+// ===== COLLISION SIMULATOR =====
+const collCtx = document.getElementById('collisionCanvas').getContext('2d');
+const CW = document.getElementById('collisionCanvas').width;
+const CH = document.getElementById('collisionCanvas').height;
+let collAnimId;
+
+['m1','v1','m2'].forEach(id => {
+  document.getElementById(id).addEventListener('input', e => {
+    document.getElementById(id+'Val').textContent = e.target.value + (id==='v1' ? ' m/s' : ' kg');
+  });
+});
+
+function startCollision() {
+  cancelAnimationFrame(collAnimId);
+  const m1 = parseFloat(document.getElementById('m1').value);
+  const v1i = parseFloat(document.getElementById('v1').value);
+  const m2 = parseFloat(document.getElementById('m2').value);
+  const v2i = 0;
+  const type = document.getElementById('collisionType').value;
+
+  let v1f, v2f;
+  if (type === 'elastic') {
+    v1f = ((m1 - m2) * v1i + 2 * m2 * v2i) / (m1 + m2);
+    v2f = ((m2 - m1) * v2i + 2 * m1 * v1i) / (m1 + m2);
+  } else {
+    v1f = v2f = (m1 * v1i + m2 * v2i) / (m1 + m2);
+  }
+
+  const p_before = m1 * v1i + m2 * v2i;
+  const p_after = m1 * v1f + m2 * v2f;
+
+  document.getElementById('collisionResult').innerHTML =
+    `<span style="color:#00f5d4">Before:</span> p = ${m1}×${v1i} + ${m2}×0 = <strong>${p_before.toFixed(1)} kg·m/s</strong> &nbsp;|&nbsp; ` +
+    `<span style="color:#ffd166">After:</span> p = ${p_after.toFixed(1)} kg·m/s (conserved!) &nbsp;|&nbsp; ` +
+    `v₁' = <span style="color:#ff6b6b">${v1f.toFixed(2)} m/s</span> &nbsp;|&nbsp; v₂' = <span style="color:#a29bfe">${v2f.toFixed(2)} m/s</span>`;
+
+  const scale = 20;
+  const r1 = 10 + m1 * 3, r2 = 10 + m2 * 3;
+  let x1 = r1 + 20, x2 = CW - r2 - 20;
+  let hasCollided = false;
+
+  function drawBall(x, y, r, color, label) {
+    collCtx.beginPath();
+    collCtx.arc(x, y, r, 0, Math.PI*2);
+    collCtx.fillStyle = color;
+    collCtx.shadowColor = color; collCtx.shadowBlur = 15;
+    collCtx.fill(); collCtx.shadowBlur = 0;
+    collCtx.fillStyle = '#fff'; collCtx.font = '700 11px Syne, sans-serif';
+    collCtx.textAlign = 'center'; collCtx.fillText(label, x, y+4);
+  }
+
+  function frame() {
+    collCtx.clearRect(0, 0, CW, CH);
+    collCtx.strokeStyle = '#2a2a3a';
+    collCtx.lineWidth = 1;
+    collCtx.beginPath(); collCtx.moveTo(0, CH-20); collCtx.lineTo(CW, CH-20); collCtx.stroke();
+
+    if (!hasCollided) {
+      x1 += v1i / scale;
+      if (x1 + r1 >= x2 - r2) {
+        hasCollided = true;
+      }
+    } else {
+      x1 += v1f / scale;
+      x2 += v2f / scale;
+    }
+
+    const y = CH/2 - 10;
+    drawBall(x1, y, r1, '#00f5d4', m1+'kg');
+    if (type === 'inelastic' && hasCollided) {
+      drawBall((x1+x2)/2, y, (r1+r2)*0.7, '#ffd166', (m1+m2)+'kg');
+    } else {
+      drawBall(x2, y, r2, '#ff6b6b', m2+'kg');
+    }
+
+    if (x1 > CW + 100 || x1 < -100 || x2 > CW + 100) return;
+    collAnimId = requestAnimationFrame(frame);
+  }
+  frame();
+}
+
+// Draw gravity graph
+const gravCtx = document.getElementById('gravCanvas').getContext('2d');
+const GW = document.getElementById('gravCanvas').width;
+const GH = document.getElementById('gravCanvas').height;
+const pad = 40;
+gravCtx.clearRect(0, 0, GW, GH);
+// Axes
+gravCtx.strokeStyle = '#2a2a3a'; gravCtx.lineWidth = 1;
+gravCtx.beginPath(); gravCtx.moveTo(pad, pad); gravCtx.lineTo(pad, GH-pad); gravCtx.lineTo(GW-pad, GH-pad); gravCtx.stroke();
+// Labels
+gravCtx.fillStyle = '#555566'; gravCtx.font = '11px Space Mono, monospace'; gravCtx.textAlign = 'center';
+gravCtx.fillText('Distance r', GW/2, GH-8);
+gravCtx.save(); gravCtx.translate(12, GH/2); gravCtx.rotate(-Math.PI/2);
+gravCtx.fillText('Force Fg', 0, 0); gravCtx.restore();
+// Curve
+gravCtx.beginPath();
+let first = true;
+for (let px = pad + 1; px < GW - pad; px++) {
+  const r = (px - pad) / (GW - 2*pad) * 9 + 1;
+  const F = 1 / (r * r);
+  const py = GH - pad - F * (GH - 2*pad) * 0.9;
+  if (first) { gravCtx.moveTo(px, py); first = false; } else { gravCtx.lineTo(px, py); }
+}
+gravCtx.strokeStyle = '#00f5d4'; gravCtx.lineWidth = 2.5; gravCtx.stroke();
+// Annotation
+gravCtx.fillStyle = '#a29bfe'; gravCtx.font = '11px Space Mono, monospace'; gravCtx.textAlign = 'left';
+gravCtx.fillText('F ∝ 1/r²', GW-120, 60);
+gravCtx.fillStyle = '#555566'; gravCtx.textAlign = 'center';
+gravCtx.fillText('2r → ¼F', GW*0.45, GH-25);
+</script>
+</body>
+</html>

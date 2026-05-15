@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>All Formulas — Physics Regents 2026</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">⚛ PHYSICS REGENTS 2026</a>
+  <ul class="nav-links">
+    <li><a href="forces.html">Forces</a></li>
+    <li><a href="energy.html">Energy</a></li>
+    <li><a href="waves.html">Waves</a></li>
+    <li><a href="modern.html">Modern</a></li>
+    <li><a href="engineering.html">Engineering</a></li>
+    <li><a href="formulas.html">Formulas</a></li>
+    <li><a href="practice.html">Practice</a></li>
+  </ul>
+</nav>
+<div class="page-wrapper">
+  <div class="page-header">
+    <span class="tag">Complete Reference Sheet</span>
+    <h1>📐 All Formulas</h1>
+    <p>Every formula you need for the 2026 Physics Regents, with plain-English explanations. Use the search to find what you need fast.</p>
+  </div>
+
+  <div class="tip"><span class="tip-icon">💡</span><div>You get a reference table on the exam — practice finding formulas fast. The goal is understanding WHEN to use each one, not blind memorization.</div></div>
+
+  <div style="margin:1.5rem 0;">
+    <input type="text" id="formulaSearch" placeholder="Search formulas... (e.g. momentum, wave, energy)"
+      style="width:100%;background:var(--card);border:1px solid var(--border);color:var(--text);padding:0.85rem 1.25rem;border-radius:10px;font-family:'Syne',sans-serif;font-size:0.95rem;outline:none;"
+      oninput="filterFormulas(this.value)"/>
+  </div>
+
+  <div id="formulaContainer">
+
+  <div class="section formula-section" data-tags="kinematics motion velocity acceleration displacement speed">
+    <h2 class="section-title" style="color:var(--accent);">⚡ Kinematics</h2>
+    <div class="concept-grid">
+      <div class="concept-box"><h4>v = d/t</h4><p>Average speed. Use when: total distance and time known.</p><div class="formula-box" style="margin-top:0.5rem;"><div class="formula-vars">v (m/s) · d (m) · t (s)</div></div></div>
+      <div class="concept-box"><h4>a = Δv/t</h4><p>Acceleration. Rate of velocity change. On v-t graph: slope = acceleration.</p><div class="formula-box" style="margin-top:0.5rem;"><div class="formula-vars">a (m/s²) · Δv (m/s) · t (s)</div></div></div>
+      <div class="concept-box"><h4>v = v₀ + at</h4><p>Kinematics #1. Use when: displacement unknown. Links v, v₀, a, t.</p><div class="formula-box" style="margin-top:0.5rem;"><div class="formula-vars">Missing: d</div></div></div>
+      <div class="concept-box"><h4>d = v₀t + ½at²</h4><p>Kinematics #2. Use when: final velocity unknown. Great for free fall.</p><div class="formula-box" style="margin-top:0.5rem;"><div class="formula-vars">Missing: v</div></div></div>
+      <div class="concept-box"><h4>v² = v₀² + 2ad</h4><p>Kinematics #3. Use when: time unknown. Directly links v, v₀, a, d.</p><div class="formula-box" style="margin-top:0.5rem;"><div class="formula-vars">Missing: t</div></div></div>
+      <div class="concept-box"><h4>d = (v+v₀)/2 · t</h4><p>Kinematics #4. Use when: acceleration unknown. Uses average velocity.</p><div class="formula-box" style="margin-top:0.5rem;"><div class="formula-vars">Missing: a</div></div></div>
+    </div>
+  </div>
+
+  <div class="section formula-section" data-tags="forces newton friction gravity weight normal coulomb electric">
+    <h2 class="section-title" style="color:var(--accent);">⚡ Forces</h2>
+    <div class="concept-grid">
+      <div class="concept-box"><h4>F<sub>net</sub> = ma</h4><p>Newton's 2nd Law. Always find net force FIRST, then apply. Direction matters!</p><div class="formula-box" style="margin-top:0.5rem;"><div class="formula-vars">F (N) · m (kg) · a (m/s²)</div></div></div>
+      <div class="concept-box"><h4>F<sub>g</sub> = mg</h4><p>Weight on Earth. Mass ≠ weight! 10 kg → 98 N. g = 9.8 m/s².</p><div class="formula-box" style="margin-top:0.5rem;"><div class="formula-vars">g = 9.8 m/s² near Earth</div></div></div>
+      <div class="concept-box"><h4>F<sub>f</sub> = μF<sub>N</sub></h4><p>Friction. On flat surface F<sub>N</sub>=mg. On ramp F<sub>N</sub>=mg cosθ.</p><div class="formula-box" style="margin-top:0.5rem;"><div class="formula-vars">μ = coeff. of friction</div></div></div>
+      <div class="concept-box"><h4>F<sub>g</sub> = Gm₁m₂/r²</h4><p>Universal gravitation. Double distance → ¼ force (inverse square).</p><div class="formula-box" style="margin-top:0.5rem;"><div class="formula-vars">G = 6.67×10⁻¹¹ N·m²/kg²</div></div></div>
+      <div class="concept-box"><h4>F<sub>E</sub> = kq₁q₂/r²</h4><p>Coulomb's Law. Same form as gravity. Like charges repel, unlike attract.</p><div class="formula-box" style="margin-top:0.5rem;"><div class="formula-vars">k = 8.99×10⁹ N·m²/C²</div></div></div>
+      <div class="concept-box"><h4>a<sub>c</sub> = v²/r</h4><p>Centripetal acceleration. Always toward center. F<sub>c</sub> = mv²/r.</p><div class="formula-box" style="margin-top:0.5rem;"><div class="formula-vars">v (m/s) · r = radius (m)</div></div></div>
+    </div>
+  </div>
+
+  <div class="section formula-section" data-tags="momentum impulse collision conservation">
+    <h2 class="section-title" style="color:var(--accent4);">💫 Momentum &amp; Impulse</h2>
+    <div class="concept-grid">
+      <div class="concept-box"><h4>p = mv</h4><p>Momentum. Vector — direction matters! Units: kg·m/s.</p><div class="formula-box" style="margin-top:0.5rem;"><div class="formula-vars">p (kg·m/s) · m (kg) · v (m/s)</div></div></div>
+      <div class="concept-box"><h4>J = FΔt = Δp = mΔv</h4><p>Impulse-momentum theorem. Extending Δt reduces peak F. Safety devices!</p><div class="formula-box" style="margin-top:0.5rem;"><div class="formula-vars">J (N·s) = area under F-t graph</div></div></div>
+      <div class="concept-box"><h4>m₁v₁ + m₂v₂ = m₁v₁' + m₂v₂'</h4><p>Conservation of momentum. Works for ALL collisions (elastic & inelastic).</p><div class="formula-box" style="margin-top:0.5rem;"><div class="formula-vars">For perfectly inelastic: use (m₁+m₂)v'</div></div></div>
+    </div>
+  </div>
+
+  <div class="section formula-section" data-tags="energy kinetic potential work power conservation joules watts springs elastic">
+    <h2 class="section-title" style="color:var(--accent3);">🔋 Energy, Work &amp; Power</h2>
+    <div class="concept-grid">
+      <div class="concept-box"><h4>KE = ½mv²</h4><p>Kinetic energy. Speed SQUARED — double speed = 4× KE!</p><div class="formula-box" style="margin-top:0.5rem;"><div class="formula-vars">KE (J) · m (kg) · v (m/s)</div></div></div>
+      <div class="concept-box"><h4>PE<sub>g</sub> = mgh</h4><p>Gravitational PE. h measured from reference level (usually ground).</p><div class="formula-box" style="margin-top:0.5rem;"><div class="formula-vars">g = 9.8 m/s² · h (m)</div></div></div>
+      <div class="concept-box"><h4>PE<sub>e</sub> = ½kx²</h4><p>Spring/elastic PE. Double stretch → 4× PE. Hooke's Law: F=kx.</p><div class="formula-box" style="margin-top:0.5rem;"><div class="formula-vars">k (N/m) · x = stretch (m)</div></div></div>
+      <div class="concept-box"><h4>W = Fd cosθ</h4><p>Work. θ=0°: max work. θ=90°: zero work (normal force does no work).</p><div class="formula-box" style="margin-top:0.5rem;"><div class="formula-vars">W (J) · F (N) · d (m) · θ (°)</div></div></div>
+      <div class="concept-box"><h4>P = W/t = Fv</h4><p>Power. 1 Watt = 1 J/s. Electric bill in kWh = energy (P×t).</p><div class="formula-box" style="margin-top:0.5rem;"><div class="formula-vars">P (W) · W (J) · t (s)</div></div></div>
+      <div class="concept-box"><h4>KE₁+PE₁ = KE₂+PE₂ (+Q)</h4><p>Energy conservation. With friction: add heat Q. Energy never destroyed.</p><div class="formula-box" style="margin-top:0.5rem;"><div class="formula-vars">Q = thermal energy lost to friction</div></div></div>
+    </div>
+  </div>
+
+  <div class="section formula-section" data-tags="circuit ohm voltage current resistance power electrical">
+    <h2 class="section-title" style="color:var(--accent3);">⚡ Basic Circuits</h2>
+    <div class="concept-grid">
+      <div class="concept-box"><h4>V = IR</h4><p>Ohm's Law. V=push, I=flow, R=obstacle. More R → less I for same V.</p><div class="formula-box" style="margin-top:0.5rem;"><div class="formula-vars">V (Volts) · I (Amps) · R (Ohms Ω)</div></div></div>
+      <div class="concept-box"><h4>P = IV = I²R = V²/R</h4><p>Electrical power. All equivalent — use whichever fits your known variables.</p><div class="formula-box" style="margin-top:0.5rem;"><div class="formula-vars">P (W) · E = Pt for energy (J)</div></div></div>
+    </div>
+  </div>
+
+  <div class="section formula-section" data-tags="waves frequency wavelength speed period sound light reflection refraction snell index">
+    <h2 class="section-title" style="color:var(--accent4);">〰️ Waves &amp; Optics</h2>
+    <div class="concept-grid">
+      <div class="concept-box"><h4>v = fλ</h4><p>The wave equation. For light: v=c=3×10⁸ m/s. Frequency never changes crossing media!</p><div class="formula-box" style="margin-top:0.5rem;"><div class="formula-vars">v (m/s) · f (Hz) · λ (m)</div></div></div>
+      <div class="concept-box"><h4>T = 1/f</h4><p>Period & frequency are reciprocals. 10 Hz → T=0.1 s.</p><div class="formula-box" style="margin-top:0.5rem;"><div class="formula-vars">T (s) · f (Hz)</div></div></div>
+      <div class="concept-box"><h4>θ<sub>i</sub> = θ<sub>r</sub></h4><p>Law of reflection. Angle in = angle out, BOTH measured from the normal (not the surface).</p><div class="formula-box" style="margin-top:0.5rem;"><div class="formula-vars">Angles from the normal</div></div></div>
+      <div class="concept-box"><h4>n₁ sinθ₁ = n₂ sinθ₂</h4><p>Snell's Law. Higher n = slower light = bends toward normal. Air≈1, Glass≈1.5.</p><div class="formula-box" style="margin-top:0.5rem;"><div class="formula-vars">n = c/v = index of refraction</div></div></div>
+      <div class="concept-box"><h4>1/f = 1/d<sub>o</sub> + 1/d<sub>i</sub></h4><p>Mirror/lens equation. Negative d<sub>i</sub> = virtual image. M = -d<sub>i</sub>/d<sub>o</sub>.</p><div class="formula-box" style="margin-top:0.5rem;"><div class="formula-vars">f=focal length · d<sub>o</sub>=object · d<sub>i</sub>=image</div></div></div>
+    </div>
+  </div>
+
+  <div class="section formula-section" data-tags="modern nuclear photon energy mass einstein planck atomic fission fusion radioactive half-life">
+    <h2 class="section-title" style="color:var(--accent2);">⚛️ Modern &amp; Nuclear Physics</h2>
+    <div class="concept-grid">
+      <div class="concept-box"><h4>E = hf</h4><p>Photon energy. Higher frequency = more energy per photon. Photoelectric effect!</p><div class="formula-box" style="margin-top:0.5rem;"><div class="formula-vars">h = 6.63×10⁻³⁴ J·s · f (Hz)</div></div></div>
+      <div class="concept-box"><h4>E = mc²</h4><p>Mass-energy equivalence. Tiny Δm = enormous E because c²=9×10¹⁶.</p><div class="formula-box" style="margin-top:0.5rem;"><div class="formula-vars">m (kg) · c = 3×10⁸ m/s</div></div></div>
+      <div class="concept-box"><h4>N = N₀ × (½)ⁿ</h4><p>Radioactive decay. After n half-lives: (½)ⁿ of original remains.</p><div class="formula-box" style="margin-top:0.5rem;"><div class="formula-vars">N=remaining · N₀=initial · n=# half-lives</div></div></div>
+    </div>
+  </div>
+
+  <div class="section formula-section" data-tags="space hubble galaxy universe expanding redshift constants">
+    <h2 class="section-title" style="color:var(--accent4);">🌌 Space &amp; Constants</h2>
+    <div class="concept-grid">
+      <div class="concept-box"><h4>v = H₀ × d</h4><p>Hubble's Law. Farther galaxy = faster recession. Evidence for expanding universe.</p><div class="formula-box" style="margin-top:0.5rem;"><div class="formula-vars">H₀ ≈ 70 km/s/Mpc · d (Mpc)</div></div></div>
+      <div class="concept-box"><h4>c = 3.00 × 10⁸ m/s</h4><p>Speed of light in vacuum. All EM waves travel at c in vacuum.</p><div class="formula-box" style="margin-top:0.5rem;"><div class="formula-vars">In medium: v = c/n</div></div></div>
+    </div>
+  </div>
+
+  <div class="section formula-section" data-tags="constants table values g planck coulomb gravitational charge electron">
+    <h2 class="section-title">📊 Key Constants</h2>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Constant</th><th>Symbol</th><th>Value</th><th>Units</th></tr></thead>
+        <tbody>
+          <tr><td>Gravitational acceleration</td><td>g</td><td>9.81 (use 9.8)</td><td>m/s²</td></tr>
+          <tr><td>Speed of light</td><td>c</td><td>3.00 × 10⁸</td><td>m/s</td></tr>
+          <tr><td>Planck's constant</td><td>h</td><td>6.63 × 10⁻³⁴</td><td>J·s</td></tr>
+          <tr><td>Gravitational constant</td><td>G</td><td>6.67 × 10⁻¹¹</td><td>N·m²/kg²</td></tr>
+          <tr><td>Coulomb's constant</td><td>k</td><td>8.99 × 10⁹</td><td>N·m²/C²</td></tr>
+          <tr><td>Elementary charge</td><td>e</td><td>1.60 × 10⁻¹⁹</td><td>C</td></tr>
+          <tr><td>Electron mass</td><td>m_e</td><td>9.11 × 10⁻³¹</td><td>kg</td></tr>
+          <tr><td>Proton mass</td><td>m_p</td><td>1.67 × 10⁻²⁷</td><td>kg</td></tr>
+          <tr><td>Hubble constant</td><td>H₀</td><td>≈ 70</td><td>km/s/Mpc</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tip" style="margin-top:1rem;"><span class="tip-icon">⚠️</span><div>ALWAYS convert to SI before calculating: meters (not cm/nm), kilograms (not grams), seconds. Mixing units is the #1 arithmetic mistake on the Regents!</div></div>
+  </div>
+
+  </div>
+
+  <div class="page-nav">
+    <a href="engineering.html">← Engineering</a>
+    <a href="practice.html">Practice Exam →</a>
+  </div>
+</div>
+<script src="nav.js"></script>
+<script>
+function filterFormulas(q) {
+  q = q.toLowerCase();
+  document.querySelectorAll('.formula-section').forEach(s => {
+    s.style.display = (!q || (s.dataset.tags||'').includes(q) || s.innerText.toLowerCase().includes(q)) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>
